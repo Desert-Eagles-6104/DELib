@@ -1,11 +1,15 @@
 package frc.DELib26.controller;
 
-import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.GenericHID.HIDType;
-import edu.wpi.first.wpilibj.event.EventLoop;
-import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import edu.wpi.first.wpilibj2.command.button.CommandGenericHID;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
+import org.wpilib.driverstation.DriverStation;
+import org.wpilib.driverstation.GenericHID.HIDType;
+import org.wpilib.event.EventLoop;
+import org.wpilib.command2.CommandScheduler;
+import org.wpilib.command2.button.CommandGenericHID;
+import org.wpilib.command2.button.Trigger;
+import org.wpilib.driverstation.GenericHID;
+import org.wpilib.driverstation.Gamepad;
+import org.wpilib.driverstation.POVDirection;
+import java.util.Locale;
 
 import java.util.Map;
 
@@ -18,7 +22,8 @@ import java.util.Map;
  * controllers.
  * Any methods that aren't universal for both controllers were removed.
  */
-public class GenericController extends CommandGenericHID{
+public class GenericController {
+    private final CommandGenericHID delegate;
 	private Map<ControllerInput, Integer> inputIDMap;
 	private ControllerType controllerType;
 
@@ -50,7 +55,7 @@ public class GenericController extends CommandGenericHID{
 	}
 
 	public GenericController(int port, ControllerType controllerType) {
-		super(port);
+		this.delegate = new CommandGenericHID(port);
 		this.setControllerType(controllerType);
 	}
 
@@ -63,14 +68,23 @@ public class GenericController extends CommandGenericHID{
 		if (!this.isConnected()) {
 			return;
 		}
-		HIDType type = super.getHID().getType();
-		String name = super.getHID().getName();
-		if (type == HIDType.kXInputGamepad && name.contains("Xbox")) {
+
+		HIDType type = getHID().getGamepadType();
+		String name = getHID().getName();
+
+		String description = (type.name() + " " + name)
+			.toLowerCase(Locale.ROOT);
+
+		if (description.contains("xbox")) {
 			this.setControllerType(ControllerType.XBOX);
-		} else if (type == HIDType.kHIDGamepad && name.contains("DualSense")) {
+		} else if (description.contains("ps5")
+				|| description.contains("dualsense")) {
 			this.setControllerType(ControllerType.PS5);
 		} else {
-			DriverStation.reportWarning("Unknown controller type or name: " + type + ", " + name, false);
+			org.wpilib.driverstation.DriverStationErrors.reportWarning(
+				"Unknown controller type or name: " + type + ", " + name,
+				false
+			);
 		}
 	}
 
@@ -159,7 +173,7 @@ public class GenericController extends CommandGenericHID{
 	 * @see #westButton(EventLoop)
 	 */
 	public Trigger westButton() {
-		return super.button(this.getInputID(ControllerInput.WEST));
+		return delegate.button(this.getInputID(ControllerInput.WEST));
 	}
 
 	/**
@@ -171,7 +185,7 @@ public class GenericController extends CommandGenericHID{
 	 *         to the given loop.
 	 */
 	public Trigger westButton(EventLoop loop) {
-		return super.button(this.getInputID(ControllerInput.WEST), loop);
+		return delegate.button(this.getInputID(ControllerInput.WEST), loop);
 	}
 
 	/**
@@ -184,7 +198,7 @@ public class GenericController extends CommandGenericHID{
 	 * @see #southButton(EventLoop)
 	 */
 	public Trigger southButton() {
-		return super.button(this.getInputID(ControllerInput.SOUTH));
+		return delegate.button(this.getInputID(ControllerInput.SOUTH));
 	}
 
 	/**
@@ -196,7 +210,7 @@ public class GenericController extends CommandGenericHID{
 	 *         to the given loop.
 	 */
 	public Trigger southButton(EventLoop loop) {
-		return super.button(this.getInputID(ControllerInput.SOUTH), loop);
+		return delegate.button(this.getInputID(ControllerInput.SOUTH), loop);
 	}
 
 	/**
@@ -209,7 +223,7 @@ public class GenericController extends CommandGenericHID{
 	 * @see #eastButton(EventLoop)
 	 */
 	public Trigger eastButton() {
-		return super.button(this.getInputID(ControllerInput.EAST));
+		return delegate.button(this.getInputID(ControllerInput.EAST));
 	}
 
 	/**
@@ -221,7 +235,7 @@ public class GenericController extends CommandGenericHID{
 	 *         to the given loop.
 	 */
 	public Trigger eastButton(EventLoop loop) {
-		return super.button(this.getInputID(ControllerInput.EAST), loop);
+		return delegate.button(this.getInputID(ControllerInput.EAST), loop);
 	}
 
 	/**
@@ -234,7 +248,7 @@ public class GenericController extends CommandGenericHID{
 	 * @see #northButton(EventLoop)
 	 */
 	public Trigger northButton() {
-		return super.button(this.getInputID(ControllerInput.NORTH));
+		return delegate.button(this.getInputID(ControllerInput.NORTH));
 	}
 
 	/**
@@ -246,7 +260,7 @@ public class GenericController extends CommandGenericHID{
 	 *         to the given loop.
 	 */
 	public Trigger northButton(EventLoop loop) {
-		return super.button(this.getInputID(ControllerInput.NORTH), loop);
+		return delegate.button(this.getInputID(ControllerInput.NORTH), loop);
 	}
 
 	/**
@@ -259,7 +273,7 @@ public class GenericController extends CommandGenericHID{
 	 * @see #leftBumper(EventLoop)
 	 */
 	public Trigger leftBumper() {
-		return super.button(this.getInputID(ControllerInput.LEFT_BUMPER));
+		return delegate.button(this.getInputID(ControllerInput.LEFT_BUMPER));
 	}
 
 	/**
@@ -271,7 +285,7 @@ public class GenericController extends CommandGenericHID{
 	 *         to the given loop.
 	 */
 	public Trigger leftBumper(EventLoop loop) {
-		return super.button(this.getInputID(ControllerInput.LEFT_BUMPER), loop);
+		return delegate.button(this.getInputID(ControllerInput.LEFT_BUMPER), loop);
 	}
 
 	/**
@@ -285,7 +299,7 @@ public class GenericController extends CommandGenericHID{
 	 * @see #rightBumper(EventLoop)
 	 */
 	public Trigger rightBumper() {
-		return super.button(this.getInputID(ControllerInput.RIGHT_BUMPER));
+		return delegate.button(this.getInputID(ControllerInput.RIGHT_BUMPER));
 	}
 
 	/**
@@ -298,7 +312,7 @@ public class GenericController extends CommandGenericHID{
 	 *         to the given loop.
 	 */
 	public Trigger rightBumper(EventLoop loop) {
-		return super.button(this.getInputID(ControllerInput.RIGHT_BUMPER), loop);
+		return delegate.button(this.getInputID(ControllerInput.RIGHT_BUMPER), loop);
 	}
 
 	/**
@@ -311,7 +325,7 @@ public class GenericController extends CommandGenericHID{
 	 * @see #view(EventLoop)
 	 */
 	public Trigger view() {
-		return super.button(this.getInputID(ControllerInput.VIEW_BUTTON));
+		return delegate.button(this.getInputID(ControllerInput.VIEW_BUTTON));
 	}
 
 	/**
@@ -323,7 +337,7 @@ public class GenericController extends CommandGenericHID{
 	 *         to the given loop.
 	 */
 	public Trigger view(EventLoop loop) {
-		return super.button(this.getInputID(ControllerInput.VIEW_BUTTON), loop);
+		return delegate.button(this.getInputID(ControllerInput.VIEW_BUTTON), loop);
 	}
 
 	/**
@@ -336,7 +350,7 @@ public class GenericController extends CommandGenericHID{
 	 * @see #options(EventLoop)
 	 */
 	public Trigger options() {
-		return super.button(this.getInputID(ControllerInput.OPTIONS_BUTTON));
+		return delegate.button(this.getInputID(ControllerInput.OPTIONS_BUTTON));
 	}
 
 	/**
@@ -348,7 +362,7 @@ public class GenericController extends CommandGenericHID{
 	 *         to the given loop.
 	 */
 	public Trigger options(EventLoop loop) {
-		return super.button(this.getInputID(ControllerInput.OPTIONS_BUTTON), loop);
+		return delegate.button(this.getInputID(ControllerInput.OPTIONS_BUTTON), loop);
 	}
 
 	/**
@@ -361,7 +375,7 @@ public class GenericController extends CommandGenericHID{
 	 * @see #leftStick(EventLoop)
 	 */
 	public Trigger leftStick() {
-		return super.button(this.getInputID(ControllerInput.LEFT_STICK_BUTTON));
+		return delegate.button(this.getInputID(ControllerInput.LEFT_STICK_BUTTON));
 	}
 
 	/**
@@ -373,7 +387,7 @@ public class GenericController extends CommandGenericHID{
 	 *         to the given loop.
 	 */
 	public Trigger leftStick(EventLoop loop) {
-		return super.button(this.getInputID(ControllerInput.LEFT_STICK_BUTTON), loop);
+		return delegate.button(this.getInputID(ControllerInput.LEFT_STICK_BUTTON), loop);
 	}
 
 	/**
@@ -386,7 +400,7 @@ public class GenericController extends CommandGenericHID{
 	 * @see #rightStick(EventLoop)
 	 */
 	public Trigger rightStick() {
-		return super.button(this.getInputID(ControllerInput.RIGHT_STICK_BUTTON));
+		return delegate.button(this.getInputID(ControllerInput.RIGHT_STICK_BUTTON));
 	}
 
 	/**
@@ -398,7 +412,7 @@ public class GenericController extends CommandGenericHID{
 	 *         to the given loop.
 	 */
 	public Trigger rightStick(EventLoop loop) {
-		return super.button(this.getInputID(ControllerInput.RIGHT_STICK_BUTTON), loop);
+		return delegate.button(this.getInputID(ControllerInput.RIGHT_STICK_BUTTON), loop);
 	}
 
 	/**
@@ -417,7 +431,7 @@ public class GenericController extends CommandGenericHID{
 	 *         button loop}.
 	 */
 	public Trigger leftTrigger(double threshold) {
-		return super.axisGreaterThan(this.getInputID(ControllerInput.LEFT_TRIGGER), threshold);
+		return delegate.axisGreaterThan(this.getInputID(ControllerInput.LEFT_TRIGGER), threshold);
 	}
 
 	/**
@@ -431,7 +445,7 @@ public class GenericController extends CommandGenericHID{
 	 *         button loop}.
 	 */
 	public Trigger leftTrigger() {
-		return super.axisGreaterThan(this.getInputID(ControllerInput.LEFT_TRIGGER), 0.5);
+		return delegate.axisGreaterThan(this.getInputID(ControllerInput.LEFT_TRIGGER), 0.5);
 	}
 
 	/**
@@ -450,7 +464,7 @@ public class GenericController extends CommandGenericHID{
 	 *         button loop}.
 	 */
 	public Trigger rightTrigger(double threshold) {
-		return super.axisGreaterThan(this.getInputID(ControllerInput.RIGHT_TRIGGER), threshold);
+		return delegate.axisGreaterThan(this.getInputID(ControllerInput.RIGHT_TRIGGER), threshold);
 	}
 
 	/**
@@ -464,7 +478,7 @@ public class GenericController extends CommandGenericHID{
 	 *         button loop}.
 	 */
 	public Trigger rightTrigger() {
-		return super.axisGreaterThan(this.getInputID(ControllerInput.RIGHT_TRIGGER), 0.5);
+		return delegate.axisGreaterThan(this.getInputID(ControllerInput.RIGHT_TRIGGER), 0.5);
 	}
 
 	/**
@@ -473,7 +487,7 @@ public class GenericController extends CommandGenericHID{
 	 * @return The axis value.
 	 */
 	public double getLeftX() {
-		return super.getRawAxis(this.getInputID(ControllerInput.LEFT_X_AXIS));
+		return delegate.getRawAxis(this.getInputID(ControllerInput.LEFT_X_AXIS));
 	}
 
 	/**
@@ -482,7 +496,7 @@ public class GenericController extends CommandGenericHID{
 	 * @return The axis value.
 	 */
 	public double getLeftY() {
-		return super.getRawAxis(this.getInputID(ControllerInput.LEFT_Y_AXIS));
+		return delegate.getRawAxis(this.getInputID(ControllerInput.LEFT_Y_AXIS));
 	}
 
 	/**
@@ -491,7 +505,7 @@ public class GenericController extends CommandGenericHID{
 	 * @return The axis value.
 	 */
 	public double getRightX() {
-		return super.getRawAxis(this.getInputID(ControllerInput.RIGHT_X_AXIS));
+		return delegate.getRawAxis(this.getInputID(ControllerInput.RIGHT_X_AXIS));
 	}
 
 	/**
@@ -500,7 +514,7 @@ public class GenericController extends CommandGenericHID{
 	 * @return The axis value.
 	 */
 	public double getRightY() {
-		return super.getRawAxis(this.getInputID(ControllerInput.RIGHT_Y_AXIS));
+		return delegate.getRawAxis(this.getInputID(ControllerInput.RIGHT_Y_AXIS));
 	}
 
 	/**
@@ -511,7 +525,7 @@ public class GenericController extends CommandGenericHID{
 	 * @return The axis value.
 	 */
 	public double getLeftTriggerAxis() {
-		return super.getRawAxis(this.getInputID(ControllerInput.LEFT_TRIGGER));
+		return delegate.getRawAxis(this.getInputID(ControllerInput.LEFT_TRIGGER));
 	}
 
 	/**
@@ -522,6 +536,63 @@ public class GenericController extends CommandGenericHID{
 	 * @return The axis value.
 	 */
 	public double getRightTriggerAxis() {
-		return super.getRawAxis(this.getInputID(ControllerInput.RIGHT_TRIGGER));
+		return delegate.getRawAxis(this.getInputID(ControllerInput.RIGHT_TRIGGER));
 	}
+
+	public GenericHID getHID() {
+		return delegate.getHID();
+	}
+
+	public boolean isConnected() {
+		return getHID().isConnected();
+	}
+
+	public void setRumble(GenericHID.RumbleType type, double value) {
+		delegate.setRumble(type, value);
+	}
+
+	public Trigger button(int button) {
+		return delegate.button(button);
+	}
+
+	public Trigger button(int button, EventLoop loop) {
+		return delegate.button(button, loop);
+	}
+
+	public double getRawAxis(int axis) {
+		return delegate.getRawAxis(axis);
+	}
+
+	private POVDirection readPovDirection() {
+    if ((getHID().getPOVsAvailable() & 1) != 0) {
+        return getHID().getPOV();
+    }
+
+    Gamepad gamepad = new Gamepad(getHID());
+
+    boolean up = gamepad.getDpadUpButton();
+    boolean down = gamepad.getDpadDownButton();
+    boolean left = gamepad.getDpadLeftButton();
+    boolean right = gamepad.getDpadRightButton();
+
+    int x = (right ? 1 : 0) - (left ? 1 : 0);
+    int y = (up ? 1 : 0) - (down ? 1 : 0);
+
+    if (y > 0) {
+        if (x > 0) return POVDirection.UP_RIGHT;
+        if (x < 0) return POVDirection.UP_LEFT;
+        return POVDirection.UP;
+    }
+
+    if (y < 0) {
+        if (x > 0) return POVDirection.DOWN_RIGHT;
+        if (x < 0) return POVDirection.DOWN_LEFT;
+        return POVDirection.DOWN;
+    }
+
+    if (x > 0) return POVDirection.RIGHT;
+    if (x < 0) return POVDirection.LEFT;
+
+    return POVDirection.CENTER;
+}
 }

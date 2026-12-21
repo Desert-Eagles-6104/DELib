@@ -1,11 +1,11 @@
 package frc.DELib26.subsystems.objectDetection.IOs;
 
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Pose3d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.networktables.NetworkTable;
-import edu.wpi.first.networktables.NetworkTableInstance;
-import edu.wpi.first.wpilibj.Timer;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Pose3d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.networktables.NetworkTable;
+import org.wpilib.networktables.NetworkTableInstance;
+import org.wpilib.system.Timer;
 import frc.DELib26.subsystems.objectDetection.util.ObjectDetectionSubsystemConfiguration;
 import frc.DELib26.util.Conversions;
 import org.ironmaple.simulation.SimulatedArena;
@@ -125,7 +125,7 @@ public class ObjectDetectionIOSimPhoton extends ObjectDetectionIOHardwareLimelig
 			var unread = camera.getAllUnreadResults();
 			consumeAndHoldBest(unread);
 
-			lastUpdateTs = Timer.getFPGATimestamp();
+			lastUpdateTs = Timer.getMonotonicTimestamp();
 			publishHeldValues();
 		} else {
 			// Between heavy updates, just re-publish held values (optional).

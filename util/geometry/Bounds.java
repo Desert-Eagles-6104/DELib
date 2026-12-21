@@ -1,7 +1,7 @@
 package frc.DELib26.util.geometry;
 
-import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.geometry.Translation2d;
+import org.wpilib.math.util.MathUtil;
+import org.wpilib.math.geometry.Translation2d;
 
 public final record Bounds(
 	double minX,
@@ -42,8 +42,8 @@ public final record Bounds(
 
 	public Translation2d clampPoint(Translation2d p, double margin) {
 		return new Translation2d(
-			MathUtil.clamp(p.getX(), minX + margin, maxX - margin),
-			MathUtil.clamp(p.getY(), minY + margin, maxY - margin)
+			Math.max(minX + margin, Math.min(p.getX(), maxX - margin)),
+			Math.max(minY + margin, Math.min(p.getY(), maxY - margin))
 		);
 	}
 

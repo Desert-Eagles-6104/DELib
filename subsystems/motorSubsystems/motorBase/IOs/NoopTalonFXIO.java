@@ -6,7 +6,7 @@ package frc.DELib26.subsystems.motorSubsystems.motorBase.IOs;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import edu.wpi.first.units.measure.Voltage;
+import org.wpilib.units.measure.Voltage;
 import frc.DELib26.motors.MotorIO;
 
 public class NoopTalonFXIO implements MotorIO{

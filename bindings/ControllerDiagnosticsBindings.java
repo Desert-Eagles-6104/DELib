@@ -1,7 +1,7 @@
 package frc.DELib26.bindings;
 
-import edu.wpi.first.wpilibj2.command.PrintCommand;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
+import org.wpilib.command2.PrintCommand;
+import org.wpilib.command2.button.Trigger;
 import frc.DELib26.controller.GenericController;
 
 /**

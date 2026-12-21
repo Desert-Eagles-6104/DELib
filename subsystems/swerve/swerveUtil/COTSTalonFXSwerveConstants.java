@@ -2,11 +2,11 @@ package frc.DELib26.subsystems.swerve.swerveUtil;
 
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.SensorDirectionValue;
-import edu.wpi.first.math.system.plant.DCMotor;
-import edu.wpi.first.units.Units;
-import edu.wpi.first.units.measure.Distance;
+import org.wpilib.math.system.DCMotor;
+import org.wpilib.units.Units;
+import org.wpilib.units.measure.Distance;
 
-import static edu.wpi.first.math.util.Units.radiansPerSecondToRotationsPerMinute;
+import static org.wpilib.math.util.Units.radiansPerSecondToRotationsPerMinute;
 
 /* Contains values and required settings for common COTS swerve modules.
  * originally by FRC team 364 https://github.com/dirtbikerxz/BaseTalonFXSwerve/blob/main/src/main/java/frc/lib/util/COTSTalonFXSwerveConstants.java
@@ -71,7 +71,7 @@ public class COTSTalonFXSwerveConstants {
 	 * @return Theoretical maximum linear speed in meters per second.
 	 */
 	public double getTheoreticalMaxLinearSpeedMps() {
-		return (radiansPerSecondToRotationsPerMinute(this.driveMotor.freeSpeedRadPerSec) / this.driveGearRatio)
+		return (radiansPerSecondToRotationsPerMinute(this.driveMotor.freeSpeed) / this.driveGearRatio)
 				* (1 / 60.0)
 				* this.wheelCircumference;
 	}

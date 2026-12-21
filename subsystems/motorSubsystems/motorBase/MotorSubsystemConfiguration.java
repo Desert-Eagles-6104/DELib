@@ -1,6 +1,6 @@
 package frc.DELib26.subsystems.motorSubsystems.motorBase;
 
-import edu.wpi.first.math.system.plant.DCMotor;
+import org.wpilib.math.system.DCMotor;
 import frc.DELib26.motors.MasterMotorConstants;
 import frc.DELib26.motors.MotorConstants;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.mechanismSim.MechanismSimConfig;
@@ -106,11 +106,11 @@ public class MotorSubsystemConfiguration {
 			}
 		}
 		return new DCMotor(
-				masterMotor.nominalVoltageVolts,
-				masterMotor.stallTorqueNewtonMeters,
-				masterMotor.stallCurrentAmps,
-				masterMotor.freeCurrentAmps,
-				masterMotor.freeSpeedRadPerSec,
+				masterMotor.nominalVoltage,
+				masterMotor.stallTorque,
+				masterMotor.stallCurrent,
+				masterMotor.freeCurrent,
+				masterMotor.freeSpeed,
 				this.getTotalMotors()
 			);
 	}
@@ -120,14 +120,14 @@ public class MotorSubsystemConfiguration {
 	}
 
 	public static boolean isMotorEquals(DCMotor motor, DCMotor otherMotor) {
-		return motor.nominalVoltageVolts == otherMotor.nominalVoltageVolts
-				&& motor.stallTorqueNewtonMeters == otherMotor.stallTorqueNewtonMeters
-				&& motor.stallCurrentAmps == otherMotor.stallCurrentAmps
-				&& motor.freeCurrentAmps == otherMotor.freeCurrentAmps
-				&& motor.freeSpeedRadPerSec == otherMotor.freeSpeedRadPerSec
-				&& motor.rOhms == otherMotor.rOhms
-				&& motor.KvRadPerSecPerVolt == otherMotor.KvRadPerSecPerVolt
-				&& motor.KtNMPerAmp == otherMotor.KtNMPerAmp;
+		return motor.nominalVoltage == otherMotor.nominalVoltage
+				&& motor.stallTorque == otherMotor.stallTorque
+				&& motor.stallCurrent == otherMotor.stallCurrent
+				&& motor.freeCurrent == otherMotor.freeCurrent
+				&& motor.freeSpeed == otherMotor.freeSpeed
+				&& motor.R == otherMotor.R
+				&& motor.Kv == otherMotor.Kv
+				&& motor.Kt == otherMotor.Kt;
 	}
 
 }

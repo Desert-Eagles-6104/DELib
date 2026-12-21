@@ -1,7 +1,7 @@
 package frc.DELib26.subsystems.motorSubsystems.commands.tuning;
 
 import com.ctre.phoenix6.configs.MotionMagicConfigs;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
+import org.wpilib.command2.InstantCommand;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemTalon;
 
 import java.util.function.Supplier;

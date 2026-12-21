@@ -1,7 +1,7 @@
 package frc.DELib26.util;
 
-import edu.wpi.first.units.Units;
-import edu.wpi.first.units.measure.Current;
+import org.wpilib.units.Units;
+import org.wpilib.units.measure.Current;
 import org.littletonrobotics.junction.LoggedRobot;
 
 /**

@@ -3,16 +3,16 @@ package frc.DELib26.subsystems.swerve.swerveIO;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.swerve.SwerveDrivetrain;
 import com.ctre.phoenix6.swerve.SwerveRequest;
-import edu.wpi.first.math.Matrix;
-import edu.wpi.first.math.VecBuilder;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.kinematics.ChassisSpeeds;
-import edu.wpi.first.math.kinematics.SwerveModulePosition;
-import edu.wpi.first.math.kinematics.SwerveModuleState;
-import edu.wpi.first.math.numbers.N1;
-import edu.wpi.first.math.numbers.N3;
+import org.wpilib.math.linalg.Matrix;
+import org.wpilib.math.linalg.VecBuilder;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.math.kinematics.SwerveModulePosition;
+import org.wpilib.math.kinematics.SwerveModuleVelocity;
+import org.wpilib.math.numbers.N1;
+import org.wpilib.math.numbers.N3;
 import frc.DELib26.subsystems.vision.visionUtil.VisionFieldPoseEstimate;
 import org.littletonrobotics.junction.AutoLog;
 
@@ -26,13 +26,13 @@ public interface SwerveIO {
 		/**
 		 * The desired chassis speeds for the drivetrain, robot-relative.
 		 */
-		public ChassisSpeeds RobotSpeeds = new ChassisSpeeds();
+		public ChassisVelocities RobotSpeeds = new ChassisVelocities();
 		/**
 		 * The desired chassis speeds for the drivetrain, field-relative.
 		 */
-		// public ChassisSpeeds FieldSpeeds = new ChassisSpeeds();
-		public SwerveModuleState[] ModuleStates;
-		public SwerveModuleState[] ModuleTargets;
+		// public ChassisVelocities FieldSpeeds = new ChassisVelocities();
+		public SwerveModuleVelocity[] ModuleStates;
+		public SwerveModuleVelocity[] ModuleTargets;
 		public SwerveModulePosition[] ModulePositions;
 		public Rotation2d RawHeading = new Rotation2d();
 		//FPGA timestamp of the last odometry update
@@ -44,10 +44,10 @@ public interface SwerveIO {
 		void logState(SwerveDrivetrain.SwerveDriveState state) {
 			this.Pose = state.Pose;
 			this.RawHeading = state.RawHeading;
-			this.ModuleStates = state.ModuleStates;
+			this.ModuleStates = state.ModuleVelocities;
 			this.ModuleTargets = state.ModuleTargets;
 			this.ModulePositions = state.ModulePositions;
-			this.RobotSpeeds = state.Speeds;
+			this.RobotSpeeds = state.Velocity;
 			this.SuccessfulDaqs = state.SuccessfulDaqs;
 			this.FailedDaqs = state.FailedDaqs;
 			this.OdometryPeriod = state.OdometryPeriod;

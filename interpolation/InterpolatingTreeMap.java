@@ -1,6 +1,6 @@
 package frc.DELib26.interpolation;
 
-import edu.wpi.first.math.interpolation.Interpolatable;
+import org.wpilib.math.interpolation.Interpolatable;
 
 import java.util.Map;
 import java.util.TreeMap;

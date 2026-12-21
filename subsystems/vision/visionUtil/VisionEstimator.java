@@ -1,7 +1,7 @@
 package frc.DELib26.subsystems.vision.visionUtil;
 
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
 import frc.DELib26.booleanUtil.LatchedBoolean;
 import frc.DELib26.subsystems.vision.IOs.CameraIO.CameraIOInputs;
 import frc.DELib26.util.FieldUtil;

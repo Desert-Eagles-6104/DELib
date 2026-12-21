@@ -1,6 +1,6 @@
 package frc.DELib26.subsystems.motorSubsystems.commands;
 
-import edu.wpi.first.wpilibj2.command.InstantCommand;
+import org.wpilib.command2.InstantCommand;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemTalon;
 
 public class MotorSubsystemDisableMotors<T extends MotorSubsystemTalon> extends InstantCommand {

@@ -1,6 +1,6 @@
 package frc.DELib26.booleanUtil;
 
-import edu.wpi.first.wpilibj.Timer;
+import org.wpilib.system.Timer;
 
 import java.util.function.BooleanSupplier;
 

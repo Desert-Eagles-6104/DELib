@@ -1,7 +1,7 @@
 package frc.DELib26.subsystems.vision;
 
-import edu.wpi.first.math.geometry.Pose3d;
-import edu.wpi.first.wpilibj.DriverStation;
+import org.wpilib.math.geometry.Pose3d;
+import org.wpilib.driverstation.DriverStation;
 import frc.DELib26.subsystems.vision.IOs.CameraIO;
 import frc.DELib26.subsystems.vision.IOs.CameraIO.CameraIOInputs;
 import frc.DELib26.subsystems.vision.IOs.CameraIOHardwareLimelight;
@@ -102,7 +102,7 @@ public abstract class VisionSubsystem extends VirtualSubsystem implements Loggab
 
 	@Override
 	public void periodic() {
-		boolean currentlyDisabled = DriverStation.isDisabled();
+		boolean currentlyDisabled = org.wpilib.driverstation.RobotState.isDisabled();
 		if (lastDisabled && !currentlyDisabled) {
 			this.setCameraThrottle(this.config.ENABLED_CAMERA_THROTTLE);
 		} else if (!lastDisabled && currentlyDisabled) {
@@ -155,7 +155,7 @@ public abstract class VisionSubsystem extends VirtualSubsystem implements Loggab
 						int id = mt1Estimate.fiducialIds[j];
 						if (!ids.contains(id)) {
 							ids.add(id);
-							this.config.aprilTagFieldLayout.getTagPose(id).ifPresent(pose -> {
+							this.config.Field.getTagPose(id).ifPresent(pose -> {
 								targets.add(pose);
 							});
 						}
@@ -168,7 +168,7 @@ public abstract class VisionSubsystem extends VirtualSubsystem implements Loggab
 						int id = mt2Estimate.fiducialIds[j];
 						if (!ids.contains(id)) {
 							ids.add(id);
-							this.config.aprilTagFieldLayout.getTagPose(id).ifPresent(pose -> {
+							this.config.Field.getTagPose(id).ifPresent(pose -> {
 								targets.add(pose);
 							});
 						}

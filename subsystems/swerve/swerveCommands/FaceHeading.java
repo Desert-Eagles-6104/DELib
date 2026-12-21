@@ -1,12 +1,12 @@
 package frc.DELib26.subsystems.swerve.swerveCommands;
 
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Transform2d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.kinematics.ChassisSpeeds;
-import edu.wpi.first.units.Units;
-import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.wpilibj2.command.Command;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Transform2d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.units.Units;
+import org.wpilib.units.measure.AngularVelocity;
+import org.wpilib.command2.Command;
 import frc.DELib26.subsystems.swerve.SwerveSubsystem;
 import frc.DELib26.subsystems.swerve.swerveUtil.SwerveHeadingUtil;
 import frc.DELib26.subsystems.swerve.swerveUtil.SwerveSubsystemConstants;
@@ -105,12 +105,12 @@ public class FaceHeading extends Command {
 	}
 
 	protected boolean isRobotStoppedAtHeading() {
-		ChassisSpeeds speeds = swerve.getSwerveInputs().RobotSpeeds;
-		double linearSpeed = Math.hypot(speeds.vxMetersPerSecond, speeds.vyMetersPerSecond);
+		ChassisVelocities speeds = swerve.getSwerveInputs().RobotSpeeds;
+		double linearSpeed = Math.hypot(speeds.vx, speeds.vy);
 
 		boolean belowLinearThreshold = (vEps < 0) || (linearSpeed < vEps);
 		boolean belowAngularThreshold = (omegaEpsRadPerSec < 0)
-				|| (Math.abs(speeds.omegaRadiansPerSecond) < omegaEpsRadPerSec);
+				|| (Math.abs(speeds.omega) < omegaEpsRadPerSec);
 
 		boolean isStopped = belowLinearThreshold && belowAngularThreshold;
 		boolean atHeading = swerve.isAtHeadingLockRotationSetpoint();

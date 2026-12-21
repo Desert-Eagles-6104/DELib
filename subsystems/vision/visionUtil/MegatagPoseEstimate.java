@@ -1,9 +1,9 @@
 package frc.DELib26.subsystems.vision.visionUtil;
 
 import com.ctre.phoenix6.Utils;
-import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Pose3d;
+import org.wpilib.math.util.MathUtil;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Pose3d;
 import frc.DELib26.util.LoggerUtil;
 import frc.DELib26.util.vision.LimelightHelpers;
 import frc.DELib26.util.vision.LimelightHelpers.PoseEstimate;
@@ -44,7 +44,7 @@ public class MegatagPoseEstimate {
 			throw new IllegalArgumentException("No valid fiducials in pose estimate");
 		}
 
-		this.timestampSeconds = Utils.fpgaToCurrentTime(poseEstimate.timestampSeconds);
+		this.timestampSeconds = poseEstimate.timestampSeconds;
 
 		this.fiducialIds = Arrays.copyOf(ids, ids.length);;
 		this.latency = poseEstimate.latency;
@@ -123,7 +123,7 @@ public class MegatagPoseEstimate {
 	}
 
 	private static double clamp01(double x) {
-		return MathUtil.clamp(x, 0.0, 1.0);
+		return Math.clamp(x, 0.0, 1.0);
 	}
 
 	public static void log(MegatagPoseEstimate estimate, String prefix) {

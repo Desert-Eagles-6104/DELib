@@ -1,8 +1,8 @@
 package frc.DELib26.util.geometry;
 
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.kinematics.ChassisVelocities;
 
 public class GeometryUtil {
 
@@ -89,8 +89,8 @@ public class GeometryUtil {
 	* @param currentRotation The current rotation of the robot
 	* @return The new velocity
 	*/
-	public static ChassisSpeeds transformVelocity(
-		ChassisSpeeds velocity,
+	public static ChassisVelocities transformVelocity(
+		ChassisVelocities velocity,
 		Translation2d transform,
 		Rotation2d currentRotation
 	) {
@@ -99,10 +99,10 @@ public class GeometryUtil {
 		double ry = transform.getX() * currentRotation.getSin()
 				+ transform.getY() * currentRotation.getCos();
 
-		return new ChassisSpeeds(
-			velocity.vxMetersPerSecond - velocity.omegaRadiansPerSecond * ry,
-			velocity.vyMetersPerSecond + velocity.omegaRadiansPerSecond * rx,
-			velocity.omegaRadiansPerSecond
+		return new ChassisVelocities(
+			velocity.vx - velocity.omega * ry,
+			velocity.vy + velocity.omega * rx,
+			velocity.omega
 		);
 	}
 

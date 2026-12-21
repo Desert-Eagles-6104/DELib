@@ -2,9 +2,9 @@ package frc.DELib26.subsystems.motorSubsystems.motorBase;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import edu.wpi.first.units.measure.Current;
-import edu.wpi.first.units.measure.Voltage;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.wpilib.units.measure.Current;
+import org.wpilib.units.measure.Voltage;
+import org.wpilib.command2.SubsystemBase;
 import frc.DELib26.motors.MotorIO;
 import frc.DELib26.motors.MotorIOInputsAutoLogged;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;

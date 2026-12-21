@@ -1,12 +1,12 @@
 package frc.DELib26.subsystems.vision.IOs;
 
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Pose3d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Transform3d;
-import edu.wpi.first.networktables.NetworkTable;
-import edu.wpi.first.networktables.NetworkTableInstance;
-import edu.wpi.first.wpilibj.Timer;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Pose3d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Transform3d;
+import org.wpilib.networktables.NetworkTable;
+import org.wpilib.networktables.NetworkTableInstance;
+import org.wpilib.system.Timer;
 import frc.DELib26.subsystems.vision.visionUtil.VisionSubsystemConfiguration;
 import frc.DELib26.util.Conversions;
 import frc.DELib26.util.vision.CameraConfiguration;
@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-import static edu.wpi.first.units.Units.Degree;
+import static org.wpilib.units.Units.Degree;
 
 public class VisionIOSimPhoton extends VisionIOHardwareLimelight {
 	private final VisionSystemSim visionSim;
@@ -37,7 +37,7 @@ public class VisionIOSimPhoton extends VisionIOHardwareLimelight {
 		this.robotPoseSupplier = robotPoseSupplier;
 
 		this.visionSim = new VisionSystemSim("main");
-		this.visionSim.addAprilTags(visionConfig.aprilTagFieldLayout);
+		this.visionSim.addAprilTags(visionConfig.Field);
 
 		this.cameras = new PhotonCamera[cameraIOs.length];
 		this.cameraSims = new PhotonCameraSim[cameraIOs.length];
@@ -99,7 +99,7 @@ public class VisionIOSimPhoton extends VisionIOHardwareLimelight {
 			PhotonCameraSim cameraSim) {
 		if (result == null || result.targets.isEmpty()) return null;
 		//it works in fpga time
-		Optional<Transform3d> optRobotToCamera = visionSim.getRobotToCamera(cameraSim, Timer.getFPGATimestamp());
+		Optional<Transform3d> optRobotToCamera = visionSim.getRobotToCamera(cameraSim);
 
 		Pose3d fieldToRobot;
 		if (optRobotToCamera.isPresent()) {
@@ -158,10 +158,10 @@ public class VisionIOSimPhoton extends VisionIOHardwareLimelight {
 				pose_data = getBotpose(best, multiTagResult.fiducialIDsUsed.size(), result, cameraSim);
 			} else if (result.hasTargets()) {
 				var bestTarget = result.getBestTarget();
-				Transform3d best = this.visionConfig.aprilTagFieldLayout
+				Transform3d best = this.visionConfig.Field
 									.getTagPose(bestTarget.getFiducialId())
 									.get()
-									.minus(Pose3d.kZero)
+									.minus(Pose3d.ZERO)
 									.plus(bestTarget.bestCameraToTarget.inverse());
 
 				pose_data = getBotpose(best, 1, result, cameraSim);

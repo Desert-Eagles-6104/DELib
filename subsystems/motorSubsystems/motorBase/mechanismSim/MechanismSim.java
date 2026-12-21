@@ -1,10 +1,10 @@
 package frc.DELib26.subsystems.motorSubsystems.motorBase.mechanismSim;
 
-import edu.wpi.first.math.Num;
-import edu.wpi.first.units.Units;
-import edu.wpi.first.units.measure.Current;
-import edu.wpi.first.wpilibj.Notifier;
-import edu.wpi.first.wpilibj.simulation.LinearSystemSim;
+import org.wpilib.math.util.Num;
+import org.wpilib.units.Units;
+import org.wpilib.units.measure.Current;
+import org.wpilib.system.Notifier;
+import org.wpilib.simulation.LinearSystemSim;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;
 import frc.DELib26.util.TimestampDeltaCalculator;
 import org.ironmaple.simulation.SimulatedArena;
@@ -47,7 +47,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * <h2>Units & conventions</h2>
  * <ul>
  * <li><b>Voltages:</b> Volts (V). The supply voltage is taken from
- * {@link edu.wpi.first.wpilibj.RobotController#getBatteryVoltage()} and pushed
+ * {@link org.wpilib.system.RobotController#getBatteryVoltage()} and pushed
  * into the Talon sim.</li>
  * <li><b>Rotor signals:</b> The setters {@code setRawRotorPosition} and
  * {@code setRotorVelocity} are in

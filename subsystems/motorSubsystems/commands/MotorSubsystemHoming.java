@@ -1,6 +1,6 @@
 package frc.DELib26.subsystems.motorSubsystems.commands;
 
-import edu.wpi.first.wpilibj.Timer;
+import org.wpilib.system.Timer;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemTalon;
 
 import java.util.function.DoubleSupplier;

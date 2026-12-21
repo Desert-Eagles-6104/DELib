@@ -1,10 +1,10 @@
 package frc.DELib26.subsystems.swerve.swerveIO;
 
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.kinematics.ChassisSpeeds;
-import edu.wpi.first.units.Units;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.units.Units;
 import frc.DELib26.subsystems.swerve.MapleSimSwerveDrivetrain;
 import frc.DELib26.subsystems.swerve.swerveUtil.SwerveConfig;
 import org.ironmaple.simulation.SimulatedArena;
@@ -15,7 +15,7 @@ public class SwerveIOSim extends SwerveIOHardware {
 
 	private static final double GRAVITY = 9.80665;
 	private double lastUpdateTime = 0.0;
-	private ChassisSpeeds lastSpeeds = new ChassisSpeeds(0.0, 0.0, 0.0);
+	private ChassisVelocities lastSpeeds = new ChassisVelocities(0.0, 0.0, 0.0);
 	// Gravity in robot frame when flat on carpet & Pigeon aligned:
 	double gx = 0.0;
 	double gy = 0.0;
@@ -53,11 +53,11 @@ public class SwerveIOSim extends SwerveIOHardware {
 		//this update the timestamp and angular values
 		super.updatePigeon2Inputs(inputs);
 
-		ChassisSpeeds speeds = super.getStateCopy().Speeds;
+		ChassisVelocities speeds = super.getStateCopy().Velocity;
 		double dt = inputs.timestamp - this.lastUpdateTime;
 
-		double ax = (speeds.vxMetersPerSecond - this.lastSpeeds.vxMetersPerSecond) / dt;
-		double ay = (speeds.vyMetersPerSecond - this.lastSpeeds.vyMetersPerSecond) / dt;
+		double ax = (speeds.vx - this.lastSpeeds.vx) / dt;
+		double ay = (speeds.vy - this.lastSpeeds.vy) / dt;
 		inputs.accelerationXG = (ax + gx) / GRAVITY;
 		inputs.accelerationYG = (ay + gy) / GRAVITY;
 

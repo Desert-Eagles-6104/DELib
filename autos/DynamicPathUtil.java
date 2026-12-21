@@ -6,10 +6,10 @@ import com.pathplanner.lib.path.PathConstraints;
 import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.path.RotationTarget;
 import com.pathplanner.lib.path.Waypoint;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.units.measure.LinearVelocity;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.units.measure.LinearVelocity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -60,14 +60,22 @@ public class DynamicPathUtil {
 		for (int i = 0; i < n; i++) {
 			Rotation2d rot;
 			if (i == 0) {
-				rot = poses.get(1).getTranslation().minus(poses.get(0).getTranslation()).getAngle();
+				rot = poses.get(1).getTranslation()
+					.minus(poses.get(0).getTranslation())
+					.getAngle()
+					.orElse(Rotation2d.ZERO);
 			} else if (i == n - 1) {
-				rot = poses.get(n - 1).getTranslation().minus(poses.get(n - 2).getTranslation()).getAngle();
+				rot = poses.get(n - 1).getTranslation()
+					.minus(poses.get(n - 2).getTranslation())
+					.getAngle()
+					.orElse(Rotation2d.ZERO);
 			} else {
 				Translation2d a = poses.get(i).getTranslation().minus(poses.get(i - 1).getTranslation());
 				Translation2d b = poses.get(i + 1).getTranslation().minus(poses.get(i).getTranslation());
 				Translation2d sum = new Translation2d(a.getX() + b.getX(), a.getY() + b.getY());
-				rot = (sum.getNorm() < 1e-9) ? b.getAngle() : sum.getAngle();
+				rot = ((sum.getNorm() < 1e-9)
+					? b.getAngle()
+					: sum.getAngle()).orElse(Rotation2d.ZERO);
 			}
 			out.add(new Pose2d(poses.get(i).getTranslation(), rot));
 		}

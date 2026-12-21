@@ -1,7 +1,7 @@
 package frc.DELib26.subsystems.vision.IOs;
 
-import edu.wpi.first.math.geometry.Pose3d;
-import edu.wpi.first.wpilibj.DriverStation;
+import org.wpilib.math.geometry.Pose3d;
+import org.wpilib.driverstation.DriverStation;
 import frc.DELib26.subsystems.vision.visionUtil.MegatagPoseEstimate;
 import frc.DELib26.subsystems.vision.visionUtil.VisionSubsystemConfiguration;
 import frc.DELib26.util.vision.CameraConfiguration;
@@ -124,7 +124,7 @@ public class CameraIOHardwareLimelight implements CameraIO {
 
 			double[] std = LimelightHelpers.getStandardDeviations(this.cameraConfig.limelightTableName);
 			if (std == null || std.length != VisionSubsystemConfiguration.EXPECTED_STD_DEV_ARRAY_LENGTH) {
-				DriverStation.reportWarning(
+				org.wpilib.driverstation.DriverStationErrors.reportWarning(
 					"Limelight stddevs length mismatch. Expected: "
 					+ VisionSubsystemConfiguration.EXPECTED_STD_DEV_ARRAY_LENGTH
 					+ ", Actual: " + (std == null ? "null" : std.length), false);
@@ -134,7 +134,7 @@ public class CameraIOHardwareLimelight implements CameraIO {
 
 			this.currentID = LimelightHelpers.getFiducialID(this.cameraConfig.limelightTableName);
 		} catch (Exception e) {
-			DriverStation.reportError("Error processing Limelight data: " + e.getMessage(), e.getStackTrace());
+			org.wpilib.driverstation.DriverStationErrors.reportError("Error processing Limelight data: " + e.getMessage(), e.getStackTrace());
 			this.resetData();
 		}
 	}

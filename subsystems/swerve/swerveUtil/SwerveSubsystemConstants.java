@@ -1,6 +1,6 @@
 package frc.DELib26.subsystems.swerve.swerveUtil;
 
-import edu.wpi.first.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Rotation2d;
 
 public class SwerveSubsystemConstants {
 	public static final double CONTROLLER_DEADBAND = 0.1;

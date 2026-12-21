@@ -6,14 +6,14 @@ import com.ctre.phoenix6.swerve.SwerveModule;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 import com.ctre.phoenix6.swerve.utility.PhoenixPIDController;
 import com.pathplanner.lib.util.DriveFeedforwards;
-import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.controller.PIDController;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.kinematics.ChassisSpeeds;
-import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.wpilib.math.util.MathUtil;
+import org.wpilib.math.controller.PIDController;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.driverstation.DriverStation;
+import org.wpilib.command2.SubsystemBase;
 import frc.DELib26.controller.GenericController;
 import frc.DELib26.subsystems.swerve.swerveIO.ModuleIOInputsAutoLogged;
 import frc.DELib26.subsystems.swerve.swerveIO.Pigeon2IOInputsAutoLogged;
@@ -34,9 +34,9 @@ import org.littletonrobotics.junction.Logger;
 import java.util.Arrays;
 import java.util.function.Consumer;
 
-import static edu.wpi.first.units.Units.MetersPerSecond;
-import static edu.wpi.first.units.Units.RadiansPerSecond;
-import static edu.wpi.first.units.Units.Value;
+import static org.wpilib.units.Units.MetersPerSecond;
+import static org.wpilib.units.Units.RadiansPerSecond;
+import static org.wpilib.units.Units.Value;
 
 public class SwerveSubsystem extends SubsystemBase implements Loggable{
 	public static final String KEY = "Subsystems/Swerve";
@@ -126,7 +126,7 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 	}
 
 	private OdometryTrustMode getOdometryTrustMode() {
-		if (DriverStation.isDisabled()) {
+		if (org.wpilib.driverstation.RobotState.isDisabled()) {
 			return OdometryTrustMode.DISABLED;
 		} else {
 			return OdometryTrustMode.NORMAL;
@@ -153,7 +153,7 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 
 	public boolean isManualDriveEnabled() {
 		boolean areAxesActive = this.controller.areStickAxesActive(SwerveSubsystemConstants.CONTROLLER_DEADBAND);
-		return !DriverStation.isAutonomous() && areAxesActive;
+		return !org.wpilib.driverstation.RobotState.isAutonomous() && areAxesActive;
 	}
 
 	public void resetControllers() {
@@ -162,8 +162,8 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 	}
 
 	public void teleopDrive() {
-		this.setSwerveState(new SwerveRequest.ApplyFieldSpeeds()
-				.withSpeeds(this.calculateSpeedsBasedOnJoystickInputs())
+		this.setSwerveState(new SwerveRequest.ApplyFieldVelocity()
+				.withVelocity(this.calculateSpeedsBasedOnJoystickInputs())
 				.withDriveRequestType(SwerveModule.DriveRequestType.Velocity));
 	}
 
@@ -189,7 +189,10 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 				.minus(this.getPose().getTranslation());
 
 		var linearDistance = translationToDesiredPoint.getNorm();
-		var directionOfTravel = translationToDesiredPoint.getAngle();
+		var directionOfTravel = new Rotation2d(
+			translationToDesiredPoint.getX(),
+			translationToDesiredPoint.getY()
+		);
 		var velocityOutput = this.calculateVelocityOutputForDriveToPoint(
 				this.translationController,
 				linearDistance);
@@ -239,10 +242,10 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 
 	// Stop
 	public void stop() {
-		// ApplyRobotSpeeds resists movement by locking speeds to zero.
+		// ApplyRobotVelocity resists movement by locking speeds to zero.
 		// This is better than Idle, which allows the motor's neutral mode to take over
 		// and can be pushed.
-		this.setSwerveState(new SwerveRequest.ApplyRobotSpeeds());
+		this.setSwerveState(new SwerveRequest.ApplyRobotVelocity());
 	}
 
 	// HeadingLock
@@ -252,8 +255,8 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 
 	public void setDesiredHeadingForHeadingLock(Rotation2d heading, double targetRateFeedforward) {
 		this.desiredRotationForHeadingLock = heading;
-		ChassisSpeeds speeds = this.calculateSpeedsBasedOnJoystickInputs();
-		double rotationErrorToleranceDegrees = Math.toDegrees(this.driveAtAngle.HeadingController.getPositionTolerance());
+		ChassisVelocities speeds = this.calculateSpeedsBasedOnJoystickInputs();
+		double rotationErrorToleranceDegrees = Math.toDegrees(this.driveAtAngle.HeadingController.getErrorTolerance());
 		double angleDifferenceDegrees = FieldUtil.getAngleDifferenceDegrees(
 			this.getPose().getRotation(),
 			this.desiredRotationForHeadingLock
@@ -266,8 +269,8 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 		Logger.recordOutput(prefix + "/rotationErrorToleranceDegrees", rotationErrorToleranceDegrees);
 
 		this.setSwerveState(this.driveAtAngle
-				.withVelocityX(speeds.vxMetersPerSecond)
-				.withVelocityY(speeds.vyMetersPerSecond)
+				.withVelocityX(speeds.vx)
+				.withVelocityY(speeds.vy)
 				.withMaxAbsRotationalRate(0)
 				.withTargetRateFeedforward(targetRateFeedforward)
 				.withTargetDirection(heading)
@@ -287,7 +290,7 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 	}
 
 	public boolean isAtHeadingLockRotationSetpoint() {
-		double rotationErrorToleranceDegrees = Math.toDegrees(this.driveAtAngle.HeadingController.getPositionTolerance());
+		double rotationErrorToleranceDegrees = Math.toDegrees(this.driveAtAngle.HeadingController.getErrorTolerance());
 		double angleDifferenceDegrees = FieldUtil.getAngleDifferenceDegrees(
 			this.getPose().getRotation(),
 			this.desiredRotationForHeadingLock
@@ -309,9 +312,9 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 	}
 
 	// TELEOP_DRIVE
-	private ChassisSpeeds calculateSpeedsBasedOnJoystickInputs() {
-		if (DriverStation.getAlliance().isEmpty()) {
-			return new ChassisSpeeds(0, 0, 0);
+	private ChassisVelocities calculateSpeedsBasedOnJoystickInputs() {
+		if (org.wpilib.driverstation.MatchState.getAlliance().isEmpty()) {
+			return new ChassisVelocities(0, 0, 0);
 		}
 
 		double xMagnitude = this.calculateMagnitude(this.controller.getLeftY());
@@ -325,14 +328,15 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 		double angularVelocity = angularMagnitude * this.maxAngularVelocity * this.rotationVelocityCoefficient;
 
 		Rotation2d skewCompensationFactor = Rotation2d.fromRadians(
-				this.getFieldSpeeds().omegaRadiansPerSecond * this.SKEW_COMPENSATION_SCALAR);
+				this.getFieldSpeeds().omega * this.SKEW_COMPENSATION_SCALAR);
 
 		Rotation2d robotAngle = this.swerveInputs.Pose.getRotation();
-		var robotRel = ChassisSpeeds.fromFieldRelativeSpeeds(
-				new ChassisSpeeds(xVelocity, yVelocity, angularVelocity),
-				robotAngle);
+		var robotRel = new ChassisVelocities(
+			xVelocity, yVelocity, angularVelocity
+		).toRobotRelative(robotAngle);
 		Logger.recordOutput(KEY + "/TeleopDrive/Comanded speeds", robotRel);
-		return ChassisSpeeds.fromRobotRelativeSpeeds(robotRel, robotAngle.plus(skewCompensationFactor));
+		return robotRel.toFieldRelative(
+    		robotAngle.plus(skewCompensationFactor));
 	}
 
 	private double calculateMagnitude(double input) {
@@ -342,13 +346,13 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 	}
 
 	// PATH_PLANNER_AUTO
-	public void pathPlannerDriveAuto(ChassisSpeeds speeds, DriveFeedforwards ff) {
+	public void pathPlannerDriveAuto(ChassisVelocities speeds, DriveFeedforwards ff) {
 		Logger.recordOutput("PathPlanner/DriveAutoSpeeds", speeds);
 
-		this.setSwerveState(new SwerveRequest.ApplyRobotSpeeds()
+		this.setSwerveState(new SwerveRequest.ApplyRobotVelocity()
 				.withDriveRequestType(SwerveModule.DriveRequestType.Velocity)
-				.withDesaturateWheelSpeeds(true)
-				.withSpeeds(speeds)
+				.withDesaturateWheelVelocities(true)
+				.withVelocity(speeds)
 				.withWheelForceFeedforwardsX(ff.robotRelativeForcesXNewtons())
 				.withWheelForceFeedforwardsY(ff.robotRelativeForcesYNewtons())
 		);
@@ -416,14 +420,13 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 		return this.swerveInputs.Pose;
 	}
 
-	public ChassisSpeeds getRobotSpeeds() {
+	public ChassisVelocities getRobotSpeeds() {
 		return this.swerveInputs.RobotSpeeds;
 	}
 
-	public ChassisSpeeds getFieldSpeeds() {
-		return ChassisSpeeds.fromRobotRelativeSpeeds(
-				this.getRobotSpeeds(),
-				this.getPose().getRotation());
+	public ChassisVelocities getFieldSpeeds() {
+		return this.getRobotSpeeds()
+			.toFieldRelative(this.getPose().getRotation());
 	}
 
 	// API
@@ -459,7 +462,7 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 
 	public double[] getWheelRadiusCharacterizationPositionsMeters() {
 		return Arrays.stream(this.getSwerveInputs().ModulePositions)
-				.mapToDouble(pos -> pos.distanceMeters)
+				.mapToDouble(pos -> pos.distance)
 				.toArray();
 	}
 

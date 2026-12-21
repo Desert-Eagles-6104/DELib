@@ -1,8 +1,8 @@
 package frc.DELib26.subsystems.motorSubsystems.motorBase.mechanismSim;
 
-import edu.wpi.first.math.numbers.N1;
-import edu.wpi.first.math.numbers.N2;
-import edu.wpi.first.wpilibj.simulation.ElevatorSim;
+import org.wpilib.math.numbers.N1;
+import org.wpilib.math.numbers.N2;
+import org.wpilib.simulation.ElevatorSim;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemConfiguration;
 
@@ -96,11 +96,11 @@ public class ElevatorMechanismSim extends MechanismSim<N2, N1, N2> {
 
 	@Override
 	protected double getSimulatedRotorPositionRotations() {
-		return this.rotorRotationsPerMeter * this.getSim().getPositionMeters();
+		return this.rotorRotationsPerMeter * this.getSim().getPosition();
 	}
 
 	@Override
 	protected double getSimulatedRotorVelocityRPS() {
-		return this.rotorRotationsPerMeter * this.getSim().getVelocityMetersPerSecond();
+		return this.rotorRotationsPerMeter * this.getSim().getVelocity();
 	}
 }

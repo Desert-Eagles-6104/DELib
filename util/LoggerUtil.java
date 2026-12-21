@@ -1,12 +1,13 @@
 package frc.DELib26.util;
 
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Pose3d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Rotation3d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.geometry.Translation3d;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Pose3d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Rotation3d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.geometry.Translation3d;
 import org.littletonrobotics.junction.Logger;
+import org.wpilib.system.Filesystem;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -71,11 +72,13 @@ public class LoggerUtil {
 	}
 
 	public static Path getRealDefaultLogDirectory() {
-		if (Files.isDirectory(Paths.get("/U"))) {
-			return Paths.get("/U");
-		} else {
-			return Paths.get("/home/lvuser");
+		Path usb = Paths.get("/u");
+
+		if (Files.isDirectory(usb) && Files.isWritable(usb)) {
+			return usb;
 		}
+
+		return Filesystem.getOperatingDirectory().toPath();
 	}
 
 	public static Path getSimDefaultLogDirectory() {

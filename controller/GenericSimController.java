@@ -1,7 +1,7 @@
 package frc.DELib26.controller;
 
-import edu.wpi.first.wpilibj.GenericHID;
-import edu.wpi.first.wpilibj.simulation.DriverStationSim;
+import org.wpilib.driverstation.GenericHID;
+import org.wpilib.simulation.DriverStationSim;
 import frc.DELib26.controller.GenericController.ControllerInput;
 
 import java.util.function.Function;

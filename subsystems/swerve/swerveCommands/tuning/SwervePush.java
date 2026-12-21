@@ -2,7 +2,7 @@ package frc.DELib26.subsystems.swerve.swerveCommands.tuning;
 
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.swerve.SwerveRequest;
-import edu.wpi.first.wpilibj2.command.Command;
+import org.wpilib.command2.Command;
 import frc.DELib26.subsystems.swerve.SwerveSubsystem;
 
 import java.util.Objects;
@@ -23,7 +23,7 @@ public class SwervePush extends Command {
 
 	@Override
 	public void initialize() {
-		this.swerve.forEachSteerMotor(m -> m.setNeutralMode(NeutralModeValue.Coast));
+		this.swerve.forEachSteerMotor(m -> m.configNeutralMode(NeutralModeValue.Coast));
 	}
 
 	@Override
@@ -33,6 +33,6 @@ public class SwervePush extends Command {
 
 	@Override
 	public void end(boolean interrupted) {
-		this.swerve.forEachSteerMotor(m -> m.setNeutralMode(NeutralModeValue.Brake));
+		this.swerve.forEachSteerMotor(m -> m.configNeutralMode(NeutralModeValue.Brake));
 	}
 }

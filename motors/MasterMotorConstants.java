@@ -2,7 +2,7 @@ package frc.DELib26.motors;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.sim.TalonFXSimState.MotorType;
-import edu.wpi.first.math.system.plant.DCMotor;
+import org.wpilib.math.system.DCMotor;
 import frc.DELib26.util.RunMode;
 
 import java.util.function.Consumer;

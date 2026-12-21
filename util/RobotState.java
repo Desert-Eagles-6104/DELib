@@ -1,8 +1,8 @@
 package frc.DELib26.util;
 
-import edu.wpi.first.math.VecBuilder;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
+import org.wpilib.math.linalg.VecBuilder;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
 import frc.DELib26.interpolation.ConcurrentTimeInterpolatableBuffer;
 import frc.DELib26.subsystems.swerve.swerveIO.SwerveIO.Pigeon2IOInputs;
 import frc.DELib26.subsystems.swerve.swerveIO.SwerveIO.SwerveIOInputs;
@@ -50,7 +50,7 @@ public class RobotState {
 		this.fieldToRobot.addSample(swerveinputs.Timestamp, swerveinputs.Pose);
 		this.robotSpeedMagnitude.addSample(
 			swerveinputs.Timestamp,
-			Math.hypot(swerveinputs.RobotSpeeds.vxMetersPerSecond, swerveinputs.RobotSpeeds.vyMetersPerSecond)
+			Math.hypot(swerveinputs.RobotSpeeds.vx, swerveinputs.RobotSpeeds.vy)
 		);
 
 		this.driveYawAngularVelocity.addSample(

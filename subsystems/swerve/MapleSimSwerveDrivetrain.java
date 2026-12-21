@@ -11,10 +11,10 @@ import com.ctre.phoenix6.sim.TalonFXSimState;
 import com.ctre.phoenix6.swerve.SwerveDrivetrain;
 import com.ctre.phoenix6.swerve.SwerveModule;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.math.system.plant.DCMotor;
-import edu.wpi.first.units.measure.*;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.system.DCMotor;
+import org.wpilib.units.measure.*;
 import frc.DELib26.util.RunMode;
 import org.ironmaple.simulation.SimulatedArena;
 import org.ironmaple.simulation.SimulatedArena.Simulatable;
@@ -26,7 +26,7 @@ import org.ironmaple.simulation.drivesims.configs.SwerveModuleSimulationConfig;
 import org.ironmaple.simulation.motorsims.SimulatedBattery;
 import org.ironmaple.simulation.motorsims.SimulatedMotorController;
 
-import static edu.wpi.first.units.Units.*;
+import static org.wpilib.units.Units.*;
 
 
 /**
@@ -128,8 +128,8 @@ public class MapleSimSwerveDrivetrain implements Simulatable {
 		pigeonSim.setRawYaw(mapleSimDrive.getSimulatedDriveTrainPose().getRotation().getMeasure());
 		pigeonSim.setAngularVelocityZ(
 				RadiansPerSecond.of(
-						mapleSimDrive.getDriveTrainSimulatedChassisSpeedsRobotRelative()
-								.omegaRadiansPerSecond));
+						mapleSimDrive.getDriveTrainSimulatedChassisVelocitiesRobotRelative()
+								.omega));
 	}
 
 	/**

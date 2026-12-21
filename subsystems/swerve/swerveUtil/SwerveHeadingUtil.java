@@ -1,9 +1,9 @@
 package frc.DELib26.subsystems.swerve.swerveUtil;
 
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Transform2d;
-import edu.wpi.first.math.geometry.Translation2d;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Transform2d;
+import org.wpilib.math.geometry.Translation2d;
 import frc.DELib26.subsystems.swerve.SwerveSubsystem;
 
 import java.util.function.Supplier;
@@ -23,14 +23,17 @@ public class SwerveHeadingUtil {
 		Translation2d target = targetSupplier.get();
 
 		Translation2d componentFieldPos = robotPose.transformBy(
-				new Transform2d(robotToComponent.getTranslation(), Rotation2d.kZero)).getTranslation();
+				new Transform2d(robotToComponent.getTranslation(), Rotation2d.ZERO)).getTranslation();
 
 		Translation2d delta = target.minus(componentFieldPos);
 		if (delta.getNorm() < SwerveSubsystemConstants.HEADING_STABILITY_DISTANCE_METERS) {
 			return robotPose.getRotation();
 		}
 
-		Rotation2d toTarget = delta.getAngle();
+		Rotation2d toTarget = new Rotation2d(
+			delta.getX(),
+			delta.getY()
+		);
 		return toTarget.minus(robotToComponent.getRotation());
 	}
 }

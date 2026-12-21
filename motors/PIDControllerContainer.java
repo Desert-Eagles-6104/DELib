@@ -2,13 +2,13 @@ package frc.DELib26.motors;
 
 import com.ctre.phoenix6.swerve.utility.PhoenixPIDController;
 import com.pathplanner.lib.config.PIDConstants;
-import edu.wpi.first.math.controller.PIDController;
+import org.wpilib.math.controller.PIDController;
 
 /**
  * Simple container for PID gains (kP, kI, kD).
  *
  * Stores numeric values as constants and provides factory
- * methods to create new WPILib {@link edu.wpi.first.math.controller.PIDController}
+ * methods to create new WPILib {@link org.wpilib.math.controller.PIDController}
  * or CTRE {@link com.ctre.phoenix6.controls.PhoenixPIDController} instances
  * when needed. This avoids constructing controllers too early or reusing
  * the same stateful object across subsystems.

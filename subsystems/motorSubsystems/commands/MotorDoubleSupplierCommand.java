@@ -1,6 +1,6 @@
 package frc.DELib26.subsystems.motorSubsystems.commands;
 
-import edu.wpi.first.wpilibj2.command.Command;
+import org.wpilib.command2.Command;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemTalon;
 
 import java.util.function.DoubleSupplier;

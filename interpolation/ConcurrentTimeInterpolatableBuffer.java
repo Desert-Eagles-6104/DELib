@@ -1,8 +1,8 @@
 package frc.DELib26.interpolation;
 
-import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.interpolation.Interpolatable;
-import edu.wpi.first.math.interpolation.Interpolator;
+import org.wpilib.math.util.MathUtil;
+import org.wpilib.math.interpolation.Interpolatable;
+import org.wpilib.math.interpolation.Interpolator;
 
 import java.util.Map.Entry;
 import java.util.Optional;
@@ -61,7 +61,11 @@ public final class ConcurrentTimeInterpolatableBuffer<T> {
 	 */
 	public static ConcurrentTimeInterpolatableBuffer<Double> createDoubleBuffer(
 			double historySizeSeconds) {
-		return new ConcurrentTimeInterpolatableBuffer<>(MathUtil::interpolate, historySizeSeconds);
+		return new ConcurrentTimeInterpolatableBuffer<>(
+			(start, end, t) ->
+				MathUtil.lerp(start, end, Math.clamp(t, 0.0, 1.0)),
+			historySizeSeconds
+		);
 	}
 
 	/**

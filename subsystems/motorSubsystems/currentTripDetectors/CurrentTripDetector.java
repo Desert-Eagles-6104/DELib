@@ -1,9 +1,9 @@
 package frc.DELib26.subsystems.motorSubsystems.currentTripDetectors;
 
-import edu.wpi.first.math.filter.LinearFilter;
-import edu.wpi.first.units.Units;
-import edu.wpi.first.units.measure.Current;
-import edu.wpi.first.wpilibj.Timer;
+import org.wpilib.math.filter.LinearFilter;
+import org.wpilib.units.Units;
+import org.wpilib.units.measure.Current;
+import org.wpilib.system.Timer;
 import frc.DELib26.booleanUtil.StableBoolean;
 
 /**

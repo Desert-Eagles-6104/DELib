@@ -2,14 +2,14 @@ package frc.DELib26.subsystems.swerve.swerveCommands.tuning;
 
 import com.ctre.phoenix6.Utils;
 import com.ctre.phoenix6.swerve.SwerveRequest;
-import edu.wpi.first.units.measure.Voltage;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.PrintCommand;
-import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
-import edu.wpi.first.wpilibj2.command.WaitCommand;
-import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
-import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
+import org.wpilib.units.measure.Voltage;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.Commands;
+import org.wpilib.command2.PrintCommand;
+import org.wpilib.command2.SequentialCommandGroup;
+import org.wpilib.command2.WaitCommand;
+import org.wpilib.command2.sysid.SysIdRoutine;
+import org.wpilib.command2.sysid.SysIdRoutine.Direction;
 import frc.DELib26.subsystems.swerve.SwerveSubsystem;
 import frc.DELib26.subsystems.swerve.swerveUtil.SwerveConfig;
 import frc.DELib26.subsystems.swerve.swerveUtil.SysIdMechanism;
@@ -19,11 +19,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-import static edu.wpi.first.units.Units.Degrees;
-import static edu.wpi.first.units.Units.DegreesPerSecond;
-import static edu.wpi.first.units.Units.Meters;
-import static edu.wpi.first.units.Units.MetersPerSecond;
-import static edu.wpi.first.units.Units.Volts;
+import static org.wpilib.units.Units.Degrees;
+import static org.wpilib.units.Units.DegreesPerSecond;
+import static org.wpilib.units.Units.Meters;
+import static org.wpilib.units.Units.MetersPerSecond;
+import static org.wpilib.units.Units.Volts;
 
 /**
  * SysId command for characterizing the swerve drivetrain.
@@ -55,16 +55,16 @@ public class SwerveSysID extends SequentialCommandGroup {
 		// Build the step sequence: dynamic fwd/rev + quasistatic fwd/rev
 		List<Command> steps = new ArrayList<>();
 
-		steps.add(routine.dynamic(Direction.kForward));
+		steps.add(routine.dynamic(Direction.FORWARD));
 		if (waitBetweenRuns) steps.add(new WaitCommand(1));
 
-		steps.add(routine.dynamic(Direction.kReverse));
+		steps.add(routine.dynamic(Direction.REVERSE));
 		if (waitBetweenRuns) steps.add(new WaitCommand(1));
 
-		steps.add(routine.quasistatic(Direction.kForward));
+		steps.add(routine.quasistatic(Direction.FORWARD));
 		if (waitBetweenRuns) steps.add(new WaitCommand(1));
 
-		steps.add(routine.quasistatic(Direction.kReverse));
+		steps.add(routine.quasistatic(Direction.REVERSE));
 
 		Command sequence = Commands.sequence(steps.toArray(Command[]::new))
 				.andThen(new PrintCommand("SysId complete"));
@@ -103,13 +103,13 @@ public class SwerveSysID extends SequentialCommandGroup {
 								var modulePos = swerveInputs.ModulePositions[i];
 								var moduleState = swerveInputs.ModuleStates[i];
 
-								sumPos += modulePos.distanceMeters;
-								sumVel += moduleState.speedMetersPerSecond;
+								sumPos += modulePos.distance;
+								sumVel += moduleState.velocity;
 
 								log.motor(names[i])
 										.voltage(lastSysIdVolts)
-										.linearPosition(Meters.of(modulePos.distanceMeters))
-										.linearVelocity(MetersPerSecond.of(moduleState.speedMetersPerSecond));
+										.linearPosition(Meters.of(modulePos.distance))
+										.linearVelocity(MetersPerSecond.of(moduleState.velocity));
 							}
 
 							double avgPos = sumPos / swerveInputs.ModulePositions.length;

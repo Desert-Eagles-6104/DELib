@@ -13,13 +13,13 @@ import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import edu.wpi.first.units.Units;
-import edu.wpi.first.units.measure.Angle;
-import edu.wpi.first.units.measure.AngularAcceleration;
-import edu.wpi.first.units.measure.AngularVelocity;
-import edu.wpi.first.units.measure.Current;
-import edu.wpi.first.units.measure.Temperature;
-import edu.wpi.first.units.measure.Voltage;
+import org.wpilib.units.Units;
+import org.wpilib.units.measure.Angle;
+import org.wpilib.units.measure.AngularAcceleration;
+import org.wpilib.units.measure.AngularVelocity;
+import org.wpilib.units.measure.Current;
+import org.wpilib.units.measure.Temperature;
+import org.wpilib.units.measure.Voltage;
 import frc.DELib26.motors.MotorConstants;
 import frc.DELib26.motors.MotorIO;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemConfiguration;
@@ -218,7 +218,7 @@ public class TalonFXIO implements MotorIO {
 
 	@Override
 	public void setNeutralMode(NeutralModeValue mode) {
-		this.motor.setNeutralMode(mode);
+		this.motor.configNeutralMode(mode);
 	}
 
 	@Override

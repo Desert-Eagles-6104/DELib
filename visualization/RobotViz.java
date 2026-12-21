@@ -1,7 +1,7 @@
 package frc.DELib26.visualization;
 
-import edu.wpi.first.wpilibj.util.Color;
-import edu.wpi.first.wpilibj.util.Color8Bit;
+import org.wpilib.util.Color;
+import org.wpilib.util.Color8Bit;
 import frc.DELib26.util.ProjectConstants;
 import frc.DELib26.util.TimestampDeltaCalculator;
 import org.littletonrobotics.junction.mechanism.LoggedMechanism2d;
@@ -11,10 +11,10 @@ public class RobotViz {
 	private static final double kCanvasWidthM = 1.3;
 	private static final double kCanvasHeightM = 2;
 
-	public static final Color8Bit WHITE = new Color8Bit(Color.kWhite);
-	public static final Color8Bit RED = new Color8Bit(Color.kRed);
-	public static final Color8Bit BLUE = new Color8Bit(Color.kBlue);
-	public static final Color8Bit GREEN = new Color8Bit(Color.kGreen);
+	public static final Color8Bit WHITE = new Color8Bit(Color.WHITE);
+	public static final Color8Bit RED = new Color8Bit(Color.RED);
+	public static final Color8Bit BLUE = new Color8Bit(Color.BLUE);
+	public static final Color8Bit GREEN = new Color8Bit(Color.GREEN);
 
 	protected final LoggedMechanism2d viz2d;
 

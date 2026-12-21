@@ -1,16 +1,17 @@
 package frc.DELib26.controller;
 
-import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.GenericHID;
-import edu.wpi.first.wpilibj.event.EventLoop;
-import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
+import org.wpilib.driverstation.DriverStation;
+import org.wpilib.driverstation.GenericHID;
+import org.wpilib.event.EventLoop;
+import org.wpilib.command2.CommandScheduler;
+import org.wpilib.command2.button.Trigger;
 
-public class DriverStationController extends GenericHID {
+public class DriverStationController {
+    private final GenericHID delegate;
 	final int port;
 
 	public DriverStationController(int port) {
-		super(port);
+		this.delegate = DriverStation.getGenericHID(port);
 		this.port = port;
 	}
 
@@ -25,7 +26,7 @@ public class DriverStationController extends GenericHID {
 	public Trigger button(int button) {
 		return new Trigger(
 				CommandScheduler.getInstance().getDefaultButtonLoop(),
-				() -> DriverStation.getStickButton(port, button));
+				() -> delegate.getRawButton(button - 1)
 	}
 
 	/**

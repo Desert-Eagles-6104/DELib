@@ -1,6 +1,6 @@
 package frc.DELib26.subsystems.objectDetection.IOs;
 
-import edu.wpi.first.wpilibj.Timer;
+import org.wpilib.system.Timer;
 import frc.DELib26.subsystems.objectDetection.util.DetectedObject;
 import frc.DELib26.subsystems.objectDetection.util.ObjectDetectionFrame;
 import frc.DELib26.util.vision.CameraConfiguration;
@@ -32,7 +32,7 @@ public class ObjectDetectionIOHardwareLimelight implements ObjectDetectionIO {
 
 	@Override
 	public void refreshData() {
-		this.nowSec = Timer.getFPGATimestamp();
+		this.nowSec = Timer.getMonotonicTimestamp();
 
 		// Latency (ms) -> estimate capture timestamp in seconds
 		this.latencyMs =

@@ -1,90 +1,99 @@
 package frc.DELib26.util.dashboard;
 
-import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
+import org.wpilib.networktables.NetworkTableEntry;
+import org.wpilib.networktables.NetworkTableInstance;
+import org.wpilib.tunable.Selectable;
+import org.wpilib.tunable.Tunables;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.button.Trigger;
 import frc.DELib26.booleanUtil.ChangeDetectorBoolean;
 
 public class DashboardUtils {
-	public static final String DEFAULT_DASHBOARD_TABLE = "SmartDashboard";
+    public static final String DEFAULT_DASHBOARD_TABLE = "SmartDashboard";
 
-	public static Trigger registerTrigger(String key, boolean defaultValue) {
-		SmartDashboard.setDefaultBoolean(key, defaultValue);
-		return new Trigger(() -> SmartDashboard.getBoolean(key, defaultValue));
-	}
+    private static NetworkTableEntry getEntry(String key) {
+        return NetworkTableInstance.getDefault()
+            .getTable(DEFAULT_DASHBOARD_TABLE)
+            .getEntry(key);
+    }
 
-	public static Trigger registerTriggerOnChange(String key, Double defaultValue) {
-		SmartDashboard.setDefaultNumber(key, defaultValue);
-		ChangeDetectorBoolean<Double> detector = new ChangeDetectorBoolean<Double>(defaultValue);
-		return new Trigger(() -> detector.hasChanged(SmartDashboard.getNumber(key, defaultValue)));
-	}
+    private static void persist(String key, boolean persistent) {
+        if (persistent) {
+            getEntry(key).setPersistent();
+        }
+    }
 
-	public static void setData(String key, Command value) {
-		SmartDashboard.putData(key, value);
-	}
+    public static double getNumber(String key, double defaultValue) {
+        return getEntry(key).getDouble(defaultValue);
+    }
 
-	public static <T> void setData(String key, SendableChooser<T> chooser, boolean isPersistent) {
-		SmartDashboard.putData(key, chooser);
-		if (isPersistent) {
-			SmartDashboard.setPersistent(key);
-		}
-	}
+    public static Trigger registerTrigger(String key, boolean defaultValue) {
+        getEntry(key).setDefaultBoolean(defaultValue);
+        return new Trigger(() -> getEntry(key).getBoolean(defaultValue));
+    }
 
-	public static void setData(String key, double value, boolean isPersistent) {
-		SmartDashboard.putNumber(key, value);
-		if (isPersistent) {
-			SmartDashboard.setPersistent(key);
-		}
-	}
+    public static Trigger registerTriggerOnChange(String key, Double defaultValue) {
+        getEntry(key).setDefaultDouble(defaultValue);
 
-	public static void setDefaultData(String key, double value, boolean isPersistent) {
-		SmartDashboard.setDefaultNumber(key, value);
-		if (isPersistent) {
-			SmartDashboard.setPersistent(key);
-		}
-	}
+        ChangeDetectorBoolean<Double> detector =
+            new ChangeDetectorBoolean<>(defaultValue);
 
-	public static void setData(String key, double value[], boolean isPersistent) {
-		SmartDashboard.putNumberArray(key, value);
-		if (isPersistent) {
-			SmartDashboard.setPersistent(key);
-		}
-	}
+        return new Trigger(() -> detector.hasChanged(getNumber(key, defaultValue)));
+    }
 
-	public static void setDefaultData(String key, double value[], boolean isPersistent) {
-		SmartDashboard.setDefaultNumberArray(key, value);
-		if (isPersistent) {
-			SmartDashboard.setPersistent(key);
-		}
-	}
+    public static void setData(String key, Command value) {
+        Tunables.publish(key, value);
+    }
 
-	public static void setData(String key, boolean value, boolean isPersistent) {
-		SmartDashboard.putBoolean(key, value);
-		if (isPersistent) {
-			SmartDashboard.setPersistent(key);
-		}
-	}
+    public static <T> void setData(
+            String key, Selectable<T> chooser, boolean isPersistent) {
 
-	public static void setDefaultData(String key, boolean value, boolean isPersistent) {
-		SmartDashboard.setDefaultBoolean(key, value);
-		if (isPersistent) {
-			SmartDashboard.setPersistent(key);
-		}
-	}
+        if (isPersistent) {
+            throw new UnsupportedOperationException(
+                "Persistent Selectable requires selection-topic persistence"
+            );
+        }
 
-	public static void setData(String key, String value, boolean isPersistent) {
-		SmartDashboard.putString(key, value);
-		if (isPersistent) {
-			SmartDashboard.setPersistent(key);
-		}
-	}
+        Tunables.publish(key, chooser);
+    }
 
-	public static void setDefaultData(String key, String value, boolean isPersistent) {
-		SmartDashboard.setDefaultString(key, value);
-		if (isPersistent) {
-			SmartDashboard.setPersistent(key);
-		}
-	}
+    public static void setData(String key, double value, boolean isPersistent) {
+        getEntry(key).setDouble(value);
+        persist(key, isPersistent);
+    }
 
+    public static void setDefaultData(String key, double value, boolean isPersistent) {
+        getEntry(key).setDefaultDouble(value);
+        persist(key, isPersistent);
+    }
+
+    public static void setData(String key, double[] value, boolean isPersistent) {
+        getEntry(key).setDoubleArray(value);
+        persist(key, isPersistent);
+    }
+
+    public static void setDefaultData(String key, double[] value, boolean isPersistent) {
+        getEntry(key).setDefaultDoubleArray(value);
+        persist(key, isPersistent);
+    }
+
+    public static void setData(String key, boolean value, boolean isPersistent) {
+        getEntry(key).setBoolean(value);
+        persist(key, isPersistent);
+    }
+
+    public static void setDefaultData(String key, boolean value, boolean isPersistent) {
+        getEntry(key).setDefaultBoolean(value);
+        persist(key, isPersistent);
+    }
+
+    public static void setData(String key, String value, boolean isPersistent) {
+        getEntry(key).setString(value);
+        persist(key, isPersistent);
+    }
+
+    public static void setDefaultData(String key, String value, boolean isPersistent) {
+        getEntry(key).setDefaultString(value);
+        persist(key, isPersistent);
+    }
 }

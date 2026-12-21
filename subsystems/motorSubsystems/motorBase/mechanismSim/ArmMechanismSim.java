@@ -1,11 +1,11 @@
 package frc.DELib26.subsystems.motorSubsystems.motorBase.mechanismSim;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.numbers.N1;
-import edu.wpi.first.math.numbers.N2;
-import edu.wpi.first.math.util.Units;
-import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim;
+import org.wpilib.math.util.MathUtil;
+import org.wpilib.math.numbers.N1;
+import org.wpilib.math.numbers.N2;
+import org.wpilib.math.util.Units;
+import org.wpilib.simulation.SingleJointedArmSim;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemConfiguration;
 
@@ -102,7 +102,7 @@ public class ArmMechanismSim extends MechanismSim<N2, N1, N2> {
 			this.armMinAngleRad = Math.min(revSimRad, fwdSimRad);
 			this.armMaxAngleRad = Math.max(revSimRad, fwdSimRad);
 			// Clamp start into range
-			this.armStartingAngleRad = MathUtil.clamp(homeSimRad, this.armMinAngleRad, this.armMaxAngleRad);
+			this.armStartingAngleRad = Math.clamp(homeSimRad, this.armMinAngleRad, this.armMaxAngleRad);
 
 			return this;
 		}
@@ -172,13 +172,13 @@ public class ArmMechanismSim extends MechanismSim<N2, N1, N2> {
 
 	@Override
 	protected double getSimulatedRotorPositionRotations() {
-		double mechAngleRad = this.getSim().getAngleRads() - angleOffsetRad;
+		double mechAngleRad = this.getSim().getAngle() - angleOffsetRad;
 		return Units.radiansToRotations(mechAngleRad) * this.rotorPerMech();
 	}
 
 	@Override
 	protected double getSimulatedRotorVelocityRPS() {
-		double mechVelRadPerSec = this.getSim().getVelocityRadPerSec();
+		double mechVelRadPerSec = this.getSim().getVelocity();
 		double mechVelRPS = Units.radiansToRotations(mechVelRadPerSec);
 		return mechVelRPS * this.rotorPerMech();
 	}
@@ -187,6 +187,6 @@ public class ArmMechanismSim extends MechanismSim<N2, N1, N2> {
 	protected void setSimulatedRotorPositionRotations(double rotorRot) {
 		double mechRot = rotorRot / this.rotorPerMech();
 		double mechAngleRad = Units.rotationsToRadians(mechRot);
-		this.getSim().setState(mechAngleRad + angleOffsetRad, this.getSim().getVelocityRadPerSec());
+		this.getSim().setState(mechAngleRad + angleOffsetRad, this.getSim().getVelocity());
 	}
 }

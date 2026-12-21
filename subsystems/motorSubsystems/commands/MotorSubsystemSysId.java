@@ -3,17 +3,17 @@ package frc.DELib26.subsystems.motorSubsystems.commands;
 import com.ctre.phoenix6.SignalLogger;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import edu.wpi.first.units.Units;
-import edu.wpi.first.units.measure.Voltage;
-import edu.wpi.first.wpilibj.sysid.SysIdRoutineLog;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
-import edu.wpi.first.wpilibj2.command.PrintCommand;
-import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
-import edu.wpi.first.wpilibj2.command.WaitCommand;
-import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
-import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
+import org.wpilib.units.Units;
+import org.wpilib.units.measure.Voltage;
+import org.wpilib.sysid.SysIdRoutineLog;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.Commands;
+import org.wpilib.command2.InstantCommand;
+import org.wpilib.command2.PrintCommand;
+import org.wpilib.command2.SequentialCommandGroup;
+import org.wpilib.command2.WaitCommand;
+import org.wpilib.command2.sysid.SysIdRoutine;
+import org.wpilib.command2.sysid.SysIdRoutine.Direction;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemTalon;
 
 import java.util.ArrayList;
@@ -53,16 +53,16 @@ public class MotorSubsystemSysId extends SequentialCommandGroup {
 			SignalLogger.start();
 		}));
 
-		steps.add(routine.quasistatic(Direction.kForward));
+		steps.add(routine.quasistatic(Direction.FORWARD));
 		if (wait)
 			steps.add(new WaitCommand(0.5));
-		steps.add(routine.quasistatic(Direction.kReverse));
+		steps.add(routine.quasistatic(Direction.REVERSE));
 		if (wait)
 			steps.add(new WaitCommand(0.5));
-		steps.add(routine.dynamic(Direction.kForward));
+		steps.add(routine.dynamic(Direction.FORWARD));
 		if (wait)
 			steps.add(new WaitCommand(0.5));
-		steps.add(routine.dynamic(Direction.kReverse));
+		steps.add(routine.dynamic(Direction.REVERSE));
 
 		steps.add(new InstantCommand(() -> {
 			TalonFXConfiguration config = subsystem.configuration.master.getTalonFXConfig();

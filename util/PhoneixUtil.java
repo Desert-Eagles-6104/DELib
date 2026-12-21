@@ -7,7 +7,7 @@ import com.ctre.phoenix6.configs.SoftwareLimitSwitchConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.CANrange;
 import com.ctre.phoenix6.hardware.TalonFX;
-import edu.wpi.first.wpilibj.DriverStation;
+import org.wpilib.driverstation.DriverStation;
 
 import java.util.function.Supplier;
 
@@ -17,12 +17,12 @@ public class PhoneixUtil {
 		StatusCode code = function.get();
 		int tries = 0;
 		while (code != StatusCode.OK && tries < numTries) {
-			DriverStation.reportWarning("Retrying CTRE Device Config " + code.getName(), false);
+			org.wpilib.driverstation.DriverStationErrors.reportWarning("Retrying CTRE Device Config " + code.getName(), false);
 			code = function.get();
 			tries++;
 		}
 		if (code != StatusCode.OK) {
-			DriverStation.reportError("Failed to execute phoenix pro api call after " + numTries + " attempts", false);
+			org.wpilib.driverstation.DriverStationErrors.reportError("Failed to execute phoenix pro api call after " + numTries + " attempts", false);
 			return false;
 		}
 		return true;

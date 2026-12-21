@@ -1,12 +1,12 @@
 package frc.DELib26.util;
 
-import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Transform2d;
-import edu.wpi.first.math.geometry.Transform3d;
-import edu.wpi.first.math.geometry.Translation2d;
-import edu.wpi.first.wpilibj.DriverStation;
+import org.wpilib.math.util.MathUtil;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Transform2d;
+import org.wpilib.math.geometry.Transform3d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.driverstation.DriverStation;
 
 import java.util.List;
 
@@ -17,8 +17,8 @@ public class FieldUtil {
 	 *
 	 * @return The current alliance, or Blue if unknown.
 	 */
-	public static DriverStation.Alliance getAllianceOrDefault() {
-		return DriverStation.getAlliance().orElse(DriverStation.Alliance.Blue);
+	public static org.wpilib.driverstation.Alliance getAllianceOrDefault() {
+		return org.wpilib.driverstation.MatchState.getAlliance().orElse(org.wpilib.driverstation.Alliance.BLUE);
 	}
 
 	/**
@@ -28,7 +28,7 @@ public class FieldUtil {
 	 * @return true if alliance is Blue OR alliance is unknown (defaulted to Blue).
 	 */
 	public static boolean isBlueAllianceOrDefault() {
-		return DriverStation.getAlliance().orElse(DriverStation.Alliance.Blue) == DriverStation.Alliance.Blue;
+		return org.wpilib.driverstation.MatchState.getAlliance().orElse(org.wpilib.driverstation.Alliance.BLUE) == org.wpilib.driverstation.Alliance.BLUE;
 	}
 
 	/**
@@ -39,7 +39,7 @@ public class FieldUtil {
 	 * @return true if explicitly on Blue alliance.
 	 */
 	public static boolean isBlueAlliance() {
-		return DriverStation.getAlliance().isPresent() && isBlueAllianceOrDefault();
+		return org.wpilib.driverstation.MatchState.getAlliance().isPresent() && isBlueAllianceOrDefault();
 	}
 
 	/**
@@ -49,7 +49,7 @@ public class FieldUtil {
 	 * @return true if explicitly on Red alliance.
 	 */
 	public static boolean isRedAlliance() {
-		return DriverStation.getAlliance().isPresent() && !isBlueAllianceOrDefault();
+		return org.wpilib.driverstation.MatchState.getAlliance().isPresent() && !isBlueAllianceOrDefault();
 	}
 
 	/**
@@ -62,7 +62,7 @@ public class FieldUtil {
 	 * @return Rotation2d representing the forward direction for the current alliance.
 	 */
 	public static Rotation2d getAllianceForwardHeading() {
-		return isBlueAllianceOrDefault() ? Rotation2d.kZero : Rotation2d.k180deg;
+		return isBlueAllianceOrDefault() ? Rotation2d.ZERO : Rotation2d.k180deg;
 	}
 
 	/**
@@ -77,7 +77,7 @@ public class FieldUtil {
 	}
 
 	public static int getAllianceLocation() {
-		return DriverStation.getLocation().orElse(1);
+		return org.wpilib.driverstation.MatchState.getLocation().orElse(1);
 	}
 
 	/**

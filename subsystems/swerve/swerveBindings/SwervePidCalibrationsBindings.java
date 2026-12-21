@@ -1,10 +1,9 @@
 package frc.DELib26.subsystems.swerve.swerveBindings;
 
 import com.ctre.phoenix6.configs.Slot0Configs;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.Command;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.command2.Command;
 import frc.DELib26.bindings.Bindings;
 import frc.DELib26.subsystems.swerve.SwerveSubsystem;
 import frc.DELib26.subsystems.swerve.swerveCommands.DriveToPoint;
@@ -106,32 +105,32 @@ public class SwervePidCalibrationsBindings extends Bindings {
 		Command setDrivePidfCmd = SetDrivePidfSlotConfigs.slot0(
 			swerve,
 			() -> new Slot0Configs()
-					.withKP(SmartDashboard.getNumber(DRIVE_PID_KP_KEY, this.initDriveSlot0.kP))
-					.withKI(SmartDashboard.getNumber(DRIVE_PID_KI_KEY, this.initDriveSlot0.kI))
-					.withKD(SmartDashboard.getNumber(DRIVE_PID_KD_KEY, this.initDriveSlot0.kD))
-					.withKG(SmartDashboard.getNumber(DRIVE_PID_KG_KEY, this.initDriveSlot0.kG))
-					.withKS(SmartDashboard.getNumber(DRIVE_PID_KS_KEY, this.initDriveSlot0.kS))
-					.withKV(SmartDashboard.getNumber(DRIVE_PID_KV_KEY, this.initDriveSlot0.kV))
-					.withKA(SmartDashboard.getNumber(DRIVE_PID_KA_KEY, this.initDriveSlot0.kA))
+					.withKP(DashboardUtils.getNumber(DRIVE_PID_KP_KEY, this.initDriveSlot0.kP))
+					.withKI(DashboardUtils.getNumber(DRIVE_PID_KI_KEY, this.initDriveSlot0.kI))
+					.withKD(DashboardUtils.getNumber(DRIVE_PID_KD_KEY, this.initDriveSlot0.kD))
+					.withKG(DashboardUtils.getNumber(DRIVE_PID_KG_KEY, this.initDriveSlot0.kG))
+					.withKS(DashboardUtils.getNumber(DRIVE_PID_KS_KEY, this.initDriveSlot0.kS))
+					.withKV(DashboardUtils.getNumber(DRIVE_PID_KV_KEY, this.initDriveSlot0.kV))
+					.withKA(DashboardUtils.getNumber(DRIVE_PID_KA_KEY, this.initDriveSlot0.kA))
 		);
 
 		Command setSteerPidfCmd = SetSteerPidfSlotConfigs.slot0(
 			swerve,
 			() -> new Slot0Configs()
-					.withKP(SmartDashboard.getNumber(STEER_PID_KP_KEY, this.initSteerSlot0.kP))
-					.withKI(SmartDashboard.getNumber(STEER_PID_KI_KEY, this.initSteerSlot0.kI))
-					.withKD(SmartDashboard.getNumber(STEER_PID_KD_KEY, this.initSteerSlot0.kD))
-					.withKG(SmartDashboard.getNumber(STEER_PID_KG_KEY, this.initSteerSlot0.kG))
-					.withKS(SmartDashboard.getNumber(STEER_PID_KS_KEY, this.initSteerSlot0.kS))
-					.withKV(SmartDashboard.getNumber(STEER_PID_KV_KEY, this.initSteerSlot0.kV))
-					.withKA(SmartDashboard.getNumber(STEER_PID_KA_KEY, this.initSteerSlot0.kA))
+					.withKP(DashboardUtils.getNumber(STEER_PID_KP_KEY, this.initSteerSlot0.kP))
+					.withKI(DashboardUtils.getNumber(STEER_PID_KI_KEY, this.initSteerSlot0.kI))
+					.withKD(DashboardUtils.getNumber(STEER_PID_KD_KEY, this.initSteerSlot0.kD))
+					.withKG(DashboardUtils.getNumber(STEER_PID_KG_KEY, this.initSteerSlot0.kG))
+					.withKS(DashboardUtils.getNumber(STEER_PID_KS_KEY, this.initSteerSlot0.kS))
+					.withKV(DashboardUtils.getNumber(STEER_PID_KV_KEY, this.initSteerSlot0.kV))
+					.withKA(DashboardUtils.getNumber(STEER_PID_KA_KEY, this.initSteerSlot0.kA))
 		);
 
 		Command setRotationPidCmd = new SetRotationPidConfigs(
 			swerve,
-			() -> SmartDashboard.getNumber(ROTATION_PID_KP_KEY, swerve.getHeadingController().getP()),
-			() -> SmartDashboard.getNumber(ROTATION_PID_KI_KEY, swerve.getHeadingController().getI()),
-			() -> SmartDashboard.getNumber(ROTATION_PID_KD_KEY, swerve.getHeadingController().getD())
+			() -> DashboardUtils.getNumber(ROTATION_PID_KP_KEY, swerve.getHeadingController().getP()),
+			() -> DashboardUtils.getNumber(ROTATION_PID_KI_KEY, swerve.getHeadingController().getI()),
+			() -> DashboardUtils.getNumber(ROTATION_PID_KD_KEY, swerve.getHeadingController().getD())
 		);
 
 		DashboardUtils.registerTriggerOnChange(DRIVE_PID_KP_KEY, this.initDriveSlot0.kP)

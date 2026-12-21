@@ -1,6 +1,6 @@
 package frc.DELib26.subsystems.vision.visionUtil;
 
-import edu.wpi.first.apriltag.AprilTagFieldLayout;
+import org.wpilib.fields.Field;
 import frc.DELib26.util.vision.CameraConfiguration;
 
 import java.util.Optional;
@@ -27,8 +27,8 @@ public class VisionSubsystemConfiguration {
 	 * When using gyro correction, only this subset of the AprilTags on the field
 	 * are used
 	 */
-	public Optional<AprilTagFieldLayout> filteredAprilTagDataForGyro;
-	public AprilTagFieldLayout aprilTagFieldLayout;
+	public Optional<Field> filteredAprilTagDataForGyro;
+	public Field Field;
 
 	/**
 	 * Throttle value used while the robot is ENABLED.
