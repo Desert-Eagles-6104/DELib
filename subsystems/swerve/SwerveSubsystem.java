@@ -6,7 +6,6 @@ import com.ctre.phoenix6.swerve.SwerveModule;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 import com.ctre.phoenix6.swerve.utility.PhoenixPIDController;
 import com.pathplanner.lib.util.DriveFeedforwards;
-import frc.DELib26.controller.GenericController;
 import frc.DELib26.subsystems.swerve.swerveIO.ModuleIOInputsAutoLogged;
 import frc.DELib26.subsystems.swerve.swerveIO.Pigeon2IOInputsAutoLogged;
 import frc.DELib26.subsystems.swerve.swerveIO.SwerveIO;
@@ -23,6 +22,7 @@ import frc.DELib26.util.Loggable;
 import frc.DELib26.util.RobotState;
 import org.littletonrobotics.junction.Logger;
 import org.wpilib.command2.SubsystemBase;
+import org.wpilib.command2.button.CommandGamepad;
 import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
@@ -59,7 +59,7 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 
 	private final RobotState robotState;
 
-	private final GenericController controller;
+	private final CommandGamepad controller;
 
 	private Pose2d desiredPoseForDriveToPoint = new Pose2d();
 	private Rotation2d desiredRotationForHeadingLock = new Rotation2d();
@@ -86,7 +86,7 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 
 	public SwerveSubsystem(
 		SwerveIO io,
-		GenericController controller,
+		CommandGamepad controller,
 		SwerveConfig swerveConfig,
 		RobotState robotState
 	) {
@@ -152,8 +152,27 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 		Logger.processInputs(KEY + "/Pigeon2", this.pigeon2Inputs);
 	}
 
+	private boolean areStickAxesActive(double deadband) {
+		return areStickAxesActive(deadband, deadband);
+	}
+
+	private boolean areStickAxesActive(double leftStickDeadband, double rightStickDeadband) {
+		return anyActive(leftStickDeadband, controller.getLeftX(), controller.getLeftY())
+				|| anyActive(rightStickDeadband, controller.getRightX(), controller.getRightY());
+	}
+
+	private static boolean anyActive(double deadband, double... axes) {
+		double db = Math.max(0.0, deadband);
+
+		for (double axis : axes) {
+			if (Math.abs(axis) > db) return true;
+		}
+
+		return false;
+	}
+
 	public boolean isManualDriveEnabled() {
-		boolean areAxesActive = this.controller.areStickAxesActive(SwerveSubsystemConstants.CONTROLLER_DEADBAND);
+		boolean areAxesActive = this.areStickAxesActive(SwerveSubsystemConstants.CONTROLLER_DEADBAND);
 		return !org.wpilib.driverstation.RobotState.isAutonomous() && areAxesActive;
 	}
 
