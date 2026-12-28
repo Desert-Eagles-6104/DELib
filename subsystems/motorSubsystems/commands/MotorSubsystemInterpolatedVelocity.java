@@ -1,8 +1,8 @@
 package frc.DELib26.subsystems.motorSubsystems.commands;
 
-import org.wpilib.command2.Command;
 import frc.DELib26.interpolation.LinearInterpolator;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemTalon;
+import org.wpilib.command2.Command;
 
 import java.util.function.DoubleSupplier;
 

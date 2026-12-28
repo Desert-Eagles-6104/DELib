@@ -1,8 +1,8 @@
 package frc.DELib26.interpolation;
 
-import org.wpilib.math.util.MathUtil;
 import org.wpilib.math.interpolation.Interpolatable;
 import org.wpilib.math.interpolation.Interpolator;
+import org.wpilib.math.util.MathUtil;
 
 import java.util.Map.Entry;
 import java.util.Optional;

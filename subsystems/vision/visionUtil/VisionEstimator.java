@@ -1,11 +1,11 @@
 package frc.DELib26.subsystems.vision.visionUtil;
 
-import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.math.geometry.Rotation2d;
 import frc.DELib26.booleanUtil.LatchedBoolean;
 import frc.DELib26.subsystems.vision.IOs.CameraIO.CameraIOInputs;
 import frc.DELib26.util.FieldUtil;
 import frc.DELib26.util.RobotState;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
 
 import java.util.ArrayList;
 import java.util.List;

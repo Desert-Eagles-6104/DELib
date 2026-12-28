@@ -1,10 +1,10 @@
 package frc.DELib26.visualization;
 
-import org.wpilib.util.Color;
-import org.wpilib.util.Color8Bit;
 import frc.DELib26.util.ProjectConstants;
 import frc.DELib26.util.TimestampDeltaCalculator;
 import org.littletonrobotics.junction.mechanism.LoggedMechanism2d;
+import org.wpilib.util.Color;
+import org.wpilib.util.Color8Bit;
 
 public class RobotViz {
 

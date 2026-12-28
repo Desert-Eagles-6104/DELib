@@ -1,13 +1,13 @@
 package frc.DELib26.controller;
 
+import org.wpilib.command2.CommandScheduler;
+import org.wpilib.command2.button.Trigger;
 import org.wpilib.driverstation.DriverStation;
 import org.wpilib.driverstation.GenericHID;
 import org.wpilib.event.EventLoop;
-import org.wpilib.command2.CommandScheduler;
-import org.wpilib.command2.button.Trigger;
 
 public class DriverStationController {
-    private final GenericHID delegate;
+	private final GenericHID delegate;
 	final int port;
 
 	public DriverStationController(int port) {
@@ -27,6 +27,7 @@ public class DriverStationController {
 		return new Trigger(
 				CommandScheduler.getInstance().getDefaultButtonLoop(),
 				() -> delegate.getRawButton(button - 1)
+		);
 	}
 
 	/**

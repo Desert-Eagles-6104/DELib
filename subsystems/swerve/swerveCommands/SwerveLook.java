@@ -1,7 +1,7 @@
 package frc.DELib26.subsystems.swerve.swerveCommands;
 
-import org.wpilib.command2.Command;
 import frc.DELib26.subsystems.swerve.SwerveSubsystem;
+import org.wpilib.command2.Command;
 public class SwerveLook extends Command {
 
 	private final SwerveSubsystem swerve;

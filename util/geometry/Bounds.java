@@ -1,6 +1,5 @@
 package frc.DELib26.util.geometry;
 
-import org.wpilib.math.util.MathUtil;
 import org.wpilib.math.geometry.Translation2d;
 
 public final record Bounds(

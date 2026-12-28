@@ -1,8 +1,8 @@
 package frc.DELib26.bindings;
 
+import frc.DELib26.controller.GenericController;
 import org.wpilib.command2.PrintCommand;
 import org.wpilib.command2.button.Trigger;
-import frc.DELib26.controller.GenericController;
 
 /**
  * Prints a line to the console whenever any controller input is pressed.

@@ -1,14 +1,7 @@
 package frc.DELib26.subsystems.objectDetection.IOs;
 
-import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.math.geometry.Pose3d;
-import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.networktables.NetworkTable;
-import org.wpilib.networktables.NetworkTableInstance;
-import org.wpilib.system.Timer;
 import frc.DELib26.subsystems.objectDetection.util.ObjectDetectionSubsystemConfiguration;
 import frc.DELib26.util.Conversions;
-import org.ironmaple.simulation.SimulatedArena;
 import org.photonvision.PhotonCamera;
 import org.photonvision.estimation.TargetModel;
 import org.photonvision.simulation.PhotonCameraSim;
@@ -16,6 +9,12 @@ import org.photonvision.simulation.SimCameraProperties;
 import org.photonvision.simulation.VisionSystemSim;
 import org.photonvision.simulation.VisionTargetSim;
 import org.photonvision.targeting.PhotonPipelineResult;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Pose3d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.networktables.NetworkTable;
+import org.wpilib.networktables.NetworkTableInstance;
+import org.wpilib.system.Timer;
 
 import java.util.Arrays;
 import java.util.List;
@@ -25,6 +24,7 @@ public class ObjectDetectionIOSimPhoton extends ObjectDetectionIOHardwareLimelig
 	private final ObjectDetectionSubsystemConfiguration config;
 	private final VisionSystemSim visionSim;
 	private final Supplier<Pose2d> robotPoseSupplier;
+	private final Supplier<Pose3d[]> gamePiecesSupplier;
 
 	private final NetworkTable table;
 
@@ -47,12 +47,23 @@ public class ObjectDetectionIOSimPhoton extends ObjectDetectionIOHardwareLimelig
 
 	public ObjectDetectionIOSimPhoton(
 		ObjectDetectionSubsystemConfiguration config,
-			Supplier<Pose2d> robotPoseSupplier
+		Supplier<Pose2d> robotPoseSupplier
+	) {
+		this(config, robotPoseSupplier, () -> new Pose3d[0]);
+
+		System.err.println("MapleSim game-piece simulation is unavailable.");
+	}
+
+	public ObjectDetectionIOSimPhoton(
+			ObjectDetectionSubsystemConfiguration config,
+			Supplier<Pose2d> robotPoseSupplier,
+			Supplier<Pose3d[]> gamePiecesSupplier
 	) {
 		super(config.cameraConfiguration);
 		this.config = config;
 
 		this.robotPoseSupplier = robotPoseSupplier;
+		this.gamePiecesSupplier = gamePiecesSupplier;
 		this.gamePieceType = config.gamePieceName;
 		this.model = config.simTargetModel;
 
@@ -102,7 +113,7 @@ public class ObjectDetectionIOSimPhoton extends ObjectDetectionIOHardwareLimelig
 
 		if (doHeavyUpdate) {
 			// 1) Update target set ONLY if pieces meaningfully changed
-			Pose3d[] pieces = SimulatedArena.getInstance().getGamePiecesArrayByType(gamePieceType);
+			Pose3d[] pieces = gamePiecesSupplier.get();
 
 			Pose3d[] capped = capPieces(pieces, this.config.SIM_MAX_TARGETS);
 

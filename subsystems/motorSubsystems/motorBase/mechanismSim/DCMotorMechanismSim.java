@@ -1,12 +1,12 @@
 package frc.DELib26.subsystems.motorSubsystems.motorBase.mechanismSim;
 
+import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;
+import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemConfiguration;
+import frc.DELib26.util.Conversions;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N2;
 import org.wpilib.math.system.Models;
 import org.wpilib.simulation.DCMotorSim;
-import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;
-import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemConfiguration;
-import frc.DELib26.util.Conversions;
 /**
  * Simulation helper for a mechanism driven by a DC motor with both position and velocity states.
  *

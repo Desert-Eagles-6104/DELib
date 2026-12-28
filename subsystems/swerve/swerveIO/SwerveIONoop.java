@@ -2,13 +2,13 @@ package frc.DELib26.subsystems.swerve.swerveIO;
 
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.swerve.SwerveRequest;
-import org.wpilib.math.linalg.Matrix;
+import frc.DELib26.subsystems.vision.visionUtil.VisionFieldPoseEstimate;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.linalg.Matrix;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
-import frc.DELib26.subsystems.vision.visionUtil.VisionFieldPoseEstimate;
 
 import java.util.function.Consumer;
 

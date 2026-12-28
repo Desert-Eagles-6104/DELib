@@ -1,16 +1,12 @@
 package frc.DELib26.subsystems.motorSubsystems.motorBase.mechanismSim;
 
-import org.wpilib.math.util.Num;
-import org.wpilib.units.Units;
-import org.wpilib.units.measure.Current;
-import org.wpilib.system.Notifier;
-import org.wpilib.simulation.LinearSystemSim;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;
 import frc.DELib26.util.TimestampDeltaCalculator;
-import org.ironmaple.simulation.SimulatedArena;
-import org.ironmaple.simulation.SimulatedArena.Simulatable;
-import org.ironmaple.simulation.motorsims.SimulatedBattery;
 import org.littletonrobotics.junction.Logger;
+import org.wpilib.math.util.Num;
+import org.wpilib.simulation.LinearSystemSim;
+import org.wpilib.system.Notifier;
+import org.wpilib.units.measure.Current;
 
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
@@ -109,7 +105,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * @param <I> Number of <b>inputs</b> (typically 1 for a single motor voltage).
  * @param <O> Number of <b>outputs</b> you expose from the plant (often 1).
  */
-public abstract class MechanismSim<S extends Num, I extends Num, O extends Num> implements Simulatable {
+public abstract class MechanismSim<S extends Num, I extends Num, O extends Num> {
 	/**
 	 * The state-space plant that evolves the mechanism based on applied input
 	 * voltage.
@@ -174,8 +170,9 @@ public abstract class MechanismSim<S extends Num, I extends Num, O extends Num> 
 		this.followerIOs = followerIOs;
 		this.frictionVoltage = config.frictionVoltage;
 		this.timestampDeltaCalculator = new TimestampDeltaCalculator();
-		SimulatedBattery.addElectricalAppliances(this::getTotalCurrentDraw);
-		SimulatedArena.getInstance().addCustomSimulation(this);
+		throw new UnsupportedOperationException(
+				"Mechanism simulation requires a compatible MapleSim version."
+		);
 	}
 
 	/**
@@ -219,11 +216,10 @@ public abstract class MechanismSim<S extends Num, I extends Num, O extends Num> 
 	 * <p>
 	 * <b>Threading:</b> Avoid heavy work here; keep it deterministic and fast.
 	 */
-	@Override
 	public void simulationSubTick(int subTick) {
 		var simState = this.masterIO.getSimState();
 
-		double busVolts = SimulatedBattery.getBatteryVoltage().in(Units.Volts);
+		double busVolts = requireSimulationBatteryVoltage();
 		simState.setSupplyVoltage(busVolts);
 
 		double simVoltage = this.addFriction(simState.getMotorVoltage(), this.frictionVoltage);
@@ -266,6 +262,14 @@ public abstract class MechanismSim<S extends Num, I extends Num, O extends Num> 
 		}
 	}
 
+	private static double requireSimulationBatteryVoltage() {
+		throw new UnsupportedOperationException(
+				"MapleSim battery simulation is temporarily unavailable."
+		);
+	}
+
+	// TODO: Reconnect to MapleSim battery simulation when supported.
+	@SuppressWarnings({"unused", "UnusedMethod"})
 	private Current getTotalCurrentDraw() {
 		Current totalCurrent = masterIO.getSimState().getSupplyCurrentMeasure();
 		for (SimTalonFXIO followerIO : followerIOs) {

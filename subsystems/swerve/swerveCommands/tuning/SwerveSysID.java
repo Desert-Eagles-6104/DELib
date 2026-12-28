@@ -2,7 +2,10 @@ package frc.DELib26.subsystems.swerve.swerveCommands.tuning;
 
 import com.ctre.phoenix6.Utils;
 import com.ctre.phoenix6.swerve.SwerveRequest;
-import org.wpilib.units.measure.Voltage;
+import frc.DELib26.subsystems.swerve.SwerveSubsystem;
+import frc.DELib26.subsystems.swerve.swerveUtil.SwerveConfig;
+import frc.DELib26.subsystems.swerve.swerveUtil.SysIdMechanism;
+import frc.DELib26.util.Conversions;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
 import org.wpilib.command2.PrintCommand;
@@ -10,10 +13,7 @@ import org.wpilib.command2.SequentialCommandGroup;
 import org.wpilib.command2.WaitCommand;
 import org.wpilib.command2.sysid.SysIdRoutine;
 import org.wpilib.command2.sysid.SysIdRoutine.Direction;
-import frc.DELib26.subsystems.swerve.SwerveSubsystem;
-import frc.DELib26.subsystems.swerve.swerveUtil.SwerveConfig;
-import frc.DELib26.subsystems.swerve.swerveUtil.SysIdMechanism;
-import frc.DELib26.util.Conversions;
+import org.wpilib.units.measure.Voltage;
 
 import java.util.ArrayList;
 import java.util.List;

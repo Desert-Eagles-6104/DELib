@@ -1,15 +1,13 @@
 package frc.DELib26.controller;
 
-import org.wpilib.driverstation.DriverStation;
-import org.wpilib.driverstation.GenericHID.HIDType;
-import org.wpilib.event.EventLoop;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.command2.button.CommandGenericHID;
 import org.wpilib.command2.button.Trigger;
-import org.wpilib.driverstation.GenericHID;
 import org.wpilib.driverstation.Gamepad;
+import org.wpilib.driverstation.GenericHID;
+import org.wpilib.driverstation.GenericHID.HIDType;
 import org.wpilib.driverstation.POVDirection;
-import java.util.Locale;
+import org.wpilib.event.EventLoop;
 
 import java.util.Map;
 
@@ -23,7 +21,7 @@ import java.util.Map;
  * Any methods that aren't universal for both controllers were removed.
  */
 public class GenericController {
-    private final CommandGenericHID delegate;
+	private final CommandGenericHID delegate;
 	private Map<ControllerInput, Integer> inputIDMap;
 	private ControllerType controllerType;
 
@@ -70,21 +68,19 @@ public class GenericController {
 		}
 
 		HIDType type = getHID().getGamepadType();
-		String name = getHID().getName();
 
-		String description = (type.name() + " " + name)
-			.toLowerCase(Locale.ROOT);
+		switch (type) {
+			case XBOX_360, XBOX_ONE ->
+				this.setControllerType(ControllerType.XBOX);
 
-		if (description.contains("xbox")) {
-			this.setControllerType(ControllerType.XBOX);
-		} else if (description.contains("ps5")
-				|| description.contains("dualsense")) {
-			this.setControllerType(ControllerType.PS5);
-		} else {
-			org.wpilib.driverstation.DriverStationErrors.reportWarning(
-				"Unknown controller type or name: " + type + ", " + name,
-				false
-			);
+			case PS5 ->
+				this.setControllerType(ControllerType.PS5);
+
+			default ->
+				org.wpilib.driverstation.DriverStationErrors.reportWarning(
+					"Unknown controller type: " + type,
+					false
+				);
 		}
 	}
 
@@ -564,35 +560,71 @@ public class GenericController {
 	}
 
 	private POVDirection readPovDirection() {
-    if ((getHID().getPOVsAvailable() & 1) != 0) {
-        return getHID().getPOV();
-    }
+		if ((getHID().getPOVsAvailable() & 1) != 0) {
+			return getHID().getPOV();
+		}
 
-    Gamepad gamepad = new Gamepad(getHID());
+		Gamepad gamepad = new Gamepad(getHID());
 
-    boolean up = gamepad.getDpadUpButton();
-    boolean down = gamepad.getDpadDownButton();
-    boolean left = gamepad.getDpadLeftButton();
-    boolean right = gamepad.getDpadRightButton();
+		boolean up = gamepad.getDpadUpButton();
+		boolean down = gamepad.getDpadDownButton();
+		boolean left = gamepad.getDpadLeftButton();
+		boolean right = gamepad.getDpadRightButton();
 
-    int x = (right ? 1 : 0) - (left ? 1 : 0);
-    int y = (up ? 1 : 0) - (down ? 1 : 0);
+		int x = (right ? 1 : 0) - (left ? 1 : 0);
+		int y = (up ? 1 : 0) - (down ? 1 : 0);
 
-    if (y > 0) {
-        if (x > 0) return POVDirection.UP_RIGHT;
-        if (x < 0) return POVDirection.UP_LEFT;
-        return POVDirection.UP;
-    }
+		if (y > 0) {
+			if (x > 0) return POVDirection.UP_RIGHT;
+			if (x < 0) return POVDirection.UP_LEFT;
+			return POVDirection.UP;
+		}
 
-    if (y < 0) {
-        if (x > 0) return POVDirection.DOWN_RIGHT;
-        if (x < 0) return POVDirection.DOWN_LEFT;
-        return POVDirection.DOWN;
-    }
+		if (y < 0) {
+			if (x > 0) return POVDirection.DOWN_RIGHT;
+			if (x < 0) return POVDirection.DOWN_LEFT;
+			return POVDirection.DOWN;
+		}
 
-    if (x > 0) return POVDirection.RIGHT;
-    if (x < 0) return POVDirection.LEFT;
+		if (x > 0) return POVDirection.RIGHT;
+		if (x < 0) return POVDirection.LEFT;
 
-    return POVDirection.CENTER;
-}
+		return POVDirection.CENTER;
+	}
+
+	public Trigger povUp() {
+		return new Trigger(() -> readPovDirection() == POVDirection.UP);
+	}
+
+	public Trigger povUpRight() {
+		return new Trigger(() -> readPovDirection() == POVDirection.UP_RIGHT);
+	}
+
+	public Trigger povRight() {
+		return new Trigger(() -> readPovDirection() == POVDirection.RIGHT);
+	}
+
+	public Trigger povDownRight() {
+		return new Trigger(() -> readPovDirection() == POVDirection.DOWN_RIGHT);
+	}
+
+	public Trigger povDown() {
+		return new Trigger(() -> readPovDirection() == POVDirection.DOWN);
+	}
+
+	public Trigger povDownLeft() {
+		return new Trigger(() -> readPovDirection() == POVDirection.DOWN_LEFT);
+	}
+
+	public Trigger povLeft() {
+		return new Trigger(() -> readPovDirection() == POVDirection.LEFT);
+	}
+
+	public Trigger povUpLeft() {
+		return new Trigger(() -> readPovDirection() == POVDirection.UP_LEFT);
+	}
+
+	public Trigger povCenter() {
+		return new Trigger(() -> readPovDirection() == POVDirection.CENTER);
+	}
 }

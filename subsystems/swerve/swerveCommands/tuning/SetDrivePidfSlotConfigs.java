@@ -4,8 +4,8 @@ import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.Slot1Configs;
 import com.ctre.phoenix6.configs.Slot2Configs;
 import com.ctre.phoenix6.configs.TalonFXConfigurator;
-import org.wpilib.command2.InstantCommand;
 import frc.DELib26.subsystems.swerve.SwerveSubsystem;
+import org.wpilib.command2.InstantCommand;
 
 import java.util.function.Consumer;
 import java.util.function.Supplier;

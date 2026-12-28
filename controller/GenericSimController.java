@@ -1,8 +1,10 @@
 package frc.DELib26.controller;
 
-import org.wpilib.driverstation.GenericHID;
-import org.wpilib.simulation.DriverStationSim;
 import frc.DELib26.controller.GenericController.ControllerInput;
+import org.wpilib.driverstation.Gamepad;
+import org.wpilib.driverstation.GenericHID;
+import org.wpilib.driverstation.POVDirection;
+import org.wpilib.simulation.DriverStationSim;
 
 import java.util.function.Function;
 
@@ -22,6 +24,10 @@ public class GenericSimController {
 		m_port = joystick.getHID().getPort();
 		m_inputMapper = joystick::getInputID;
 		ControllerType type = joystick.getControllerType();
+		DriverStationSim.setJoystickIsGamepad(m_port, true);
+		setType(type == ControllerType.XBOX
+			? GenericHID.HIDType.XBOX_ONE
+			: GenericHID.HIDType.PS5);
 		setAxisCount(type.axisCount);
 		setButtonCount(type.buttonCount);
 		setPOVCount(type.povCount);
@@ -59,7 +65,36 @@ public class GenericSimController {
 	 * @param value the new value
 	 */
 	public void setPOV(int pov, int value) {
-		DriverStationSim.setJoystickPOV(m_port, pov, value);
+		POVDirection direction = switch (value) {
+			case -1 -> POVDirection.CENTER;
+			case 0 -> POVDirection.UP;
+			case 45 -> POVDirection.UP_RIGHT;
+			case 90 -> POVDirection.RIGHT;
+			case 135 -> POVDirection.DOWN_RIGHT;
+			case 180 -> POVDirection.DOWN;
+			case 225 -> POVDirection.DOWN_LEFT;
+			case 270 -> POVDirection.LEFT;
+			case 315 -> POVDirection.UP_LEFT;
+			default -> throw new IllegalArgumentException(
+				"Invalid POV angle: " + value
+			);
+		};
+
+		DriverStationSim.setJoystickPOV(m_port, pov, direction);
+
+		if (pov == 0) {
+			setRawButton(Gamepad.Button.DPAD_UP.value,
+				value == 0 || value == 45 || value == 315);
+
+			setRawButton(Gamepad.Button.DPAD_RIGHT.value,
+				value == 45 || value == 90 || value == 135);
+
+			setRawButton(Gamepad.Button.DPAD_DOWN.value,
+				value == 135 || value == 180 || value == 225);
+
+			setRawButton(Gamepad.Button.DPAD_LEFT.value,
+				value == 225 || value == 270 || value == 315);
+		}
 	}
 
 	/**
@@ -77,7 +112,7 @@ public class GenericSimController {
 	 * @param count the new axis count
 	 */
 	public void setAxisCount(int count) {
-		DriverStationSim.setJoystickAxisCount(m_port, count);
+		DriverStationSim.setJoystickAxesMaximumIndex(m_port, count - 1);
 	}
 
 	/**
@@ -86,7 +121,7 @@ public class GenericSimController {
 	 * @param count the new POV count
 	 */
 	public void setPOVCount(int count) {
-		DriverStationSim.setJoystickPOVCount(m_port, count);
+		DriverStationSim.setJoystickPOVsMaximumIndex(m_port, count - 1);
 	}
 
 	/**
@@ -95,7 +130,7 @@ public class GenericSimController {
 	 * @param count the new button count
 	 */
 	public void setButtonCount(int count) {
-		DriverStationSim.setJoystickButtonCount(m_port, count);
+		DriverStationSim.setJoystickButtonsMaximumIndex(m_port, count - 1);
 	}
 
 	/**
@@ -104,7 +139,8 @@ public class GenericSimController {
 	 * @param type the new device type
 	 */
 	public void setType(GenericHID.HIDType type) {
-		DriverStationSim.setJoystickType(m_port, type.value);
+		DriverStationSim.setJoystickIsGamepad(m_port, true);
+		DriverStationSim.setJoystickGamepadType(m_port, type.value);
 	}
 
 	/**
@@ -117,43 +153,13 @@ public class GenericSimController {
 	}
 
 	/**
-	 * Set the type of the provided axis channel.
-	 *
-	 * @param axis the axis
-	 * @param type the type
-	 */
-	public void setAxisType(int axis, int type) {
-		DriverStationSim.setJoystickAxisType(m_port, axis, type);
-	}
-
-	/**
-	 * Read the output of a button.
-	 *
-	 * @param outputNumber the button number
-	 * @return the value of the button (true = pressed)
-	 */
-	public boolean getOutput(int outputNumber) {
-		long outputs = getOutputs();
-		return (outputs & (1L << (outputNumber - 1))) != 0;
-	}
-
-	/**
-	 * Get the encoded 16-bit integer that passes button values.
-	 *
-	 * @return the button values
-	 */
-	public long getOutputs() {
-		return DriverStationSim.getJoystickOutputs(m_port);
-	}
-
-	/**
 	 * Get the joystick rumble.
 	 *
 	 * @param type the rumble to read
 	 * @return the rumble value
 	 */
 	public double getRumble(GenericHID.RumbleType type) {
-		int value = DriverStationSim.getJoystickRumble(m_port, type == GenericHID.RumbleType.kLeftRumble ? 0 : 1);
+		int value = DriverStationSim.getJoystickRumble(m_port, type == GenericHID.RumbleType.LEFT_RUMBLE ? 0 : 1);
 		return value / 65535.0;
 	}
 
@@ -299,5 +305,9 @@ public class GenericSimController {
 	 */
 	public void setRightStickButton(boolean value) {
 		setRawButton(m_inputMapper.apply(ControllerInput.RIGHT_STICK_BUTTON), value);
+	}
+
+	public int getLeds() {
+		return DriverStationSim.getJoystickLeds(m_port);
 	}
 }

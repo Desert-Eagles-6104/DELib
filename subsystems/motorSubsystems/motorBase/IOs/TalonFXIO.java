@@ -13,6 +13,10 @@ import com.ctre.phoenix6.controls.VelocityVoltage;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
+import frc.DELib26.motors.MotorConstants;
+import frc.DELib26.motors.MotorIO;
+import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemConfiguration;
+import frc.DELib26.util.PhoneixUtil;
 import org.wpilib.units.Units;
 import org.wpilib.units.measure.Angle;
 import org.wpilib.units.measure.AngularAcceleration;
@@ -20,10 +24,6 @@ import org.wpilib.units.measure.AngularVelocity;
 import org.wpilib.units.measure.Current;
 import org.wpilib.units.measure.Temperature;
 import org.wpilib.units.measure.Voltage;
-import frc.DELib26.motors.MotorConstants;
-import frc.DELib26.motors.MotorIO;
-import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemConfiguration;
-import frc.DELib26.util.PhoneixUtil;
 
 public class TalonFXIO implements MotorIO {
 	// 20 ms * 5 = 100ms - 10hz

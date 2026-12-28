@@ -4,8 +4,8 @@ import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.Slot1Configs;
 import com.ctre.phoenix6.configs.Slot2Configs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import org.wpilib.command2.InstantCommand;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemTalon;
+import org.wpilib.command2.InstantCommand;
 
 import java.util.function.Supplier;
 

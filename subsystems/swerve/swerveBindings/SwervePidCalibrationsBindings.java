@@ -1,9 +1,6 @@
 package frc.DELib26.subsystems.swerve.swerveBindings;
 
 import com.ctre.phoenix6.configs.Slot0Configs;
-import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.command2.Command;
 import frc.DELib26.bindings.Bindings;
 import frc.DELib26.subsystems.swerve.SwerveSubsystem;
 import frc.DELib26.subsystems.swerve.swerveCommands.DriveToPoint;
@@ -16,6 +13,9 @@ import frc.DELib26.subsystems.swerve.swerveCommands.tuning.SwerveSysID;
 import frc.DELib26.subsystems.swerve.swerveUtil.SwerveConfig;
 import frc.DELib26.subsystems.swerve.swerveUtil.SysIdMechanism;
 import frc.DELib26.util.dashboard.DashboardUtils;
+import org.wpilib.command2.Command;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
 
 public class SwervePidCalibrationsBindings extends Bindings {
 

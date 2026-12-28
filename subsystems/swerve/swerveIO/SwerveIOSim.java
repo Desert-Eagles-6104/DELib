@@ -1,14 +1,14 @@
 package frc.DELib26.subsystems.swerve.swerveIO;
 
+import frc.DELib26.subsystems.swerve.MapleSimSwerveDrivetrain;
+import frc.DELib26.subsystems.swerve.swerveUtil.SwerveConfig;
+import org.ironmaple.simulation.SimulatedArena;
+import org.ironmaple.utils.mathutils.GeometryConvertor;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.units.Units;
-import frc.DELib26.subsystems.swerve.MapleSimSwerveDrivetrain;
-import frc.DELib26.subsystems.swerve.swerveUtil.SwerveConfig;
-import org.ironmaple.simulation.SimulatedArena;
-import org.ironmaple.utils.mathutils.GeometryConvertor;
 
 // If you notice issues with the swerve after pose resets, consider adding a small delay (e.g., Timer.delay(0.05)). However, be cautious as this might interfere with Photon simulation.
 public class SwerveIOSim extends SwerveIOHardware {

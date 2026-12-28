@@ -1,13 +1,12 @@
 package frc.DELib26.subsystems.motorSubsystems.motorBase.mechanismSim;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
-import org.wpilib.math.util.MathUtil;
+import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;
+import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemConfiguration;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N2;
 import org.wpilib.math.util.Units;
 import org.wpilib.simulation.SingleJointedArmSim;
-import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;
-import frc.DELib26.subsystems.motorSubsystems.motorBase.MotorSubsystemConfiguration;
 
 public class ArmMechanismSim extends MechanismSim<N2, N1, N2> {
 	public static class ArmMechanismSimConfig extends MechanismSimConfig {

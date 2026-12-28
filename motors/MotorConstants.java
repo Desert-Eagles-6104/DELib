@@ -2,8 +2,8 @@ package frc.DELib26.motors;
 
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.sim.TalonFXSimState.MotorType;
-import org.wpilib.math.system.DCMotor;
 import frc.DELib26.CANBus.CanDeviceConstants;
+import org.wpilib.math.system.DCMotor;
 
 public class MotorConstants extends CanDeviceConstants {
 	public final boolean counterClockwisePositive;

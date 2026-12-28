@@ -5,6 +5,8 @@ import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.swerve.SwerveDrivetrainConstants;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants;
+import frc.DELib26.motors.PIDControllerContainer;
+import org.wpilib.command2.sysid.SysIdRoutine;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.units.Units;
 import org.wpilib.units.measure.Angle;
@@ -17,9 +19,6 @@ import org.wpilib.units.measure.LinearAcceleration;
 import org.wpilib.units.measure.LinearVelocity;
 import org.wpilib.units.measure.Mass;
 import org.wpilib.units.measure.MomentOfInertia;
-import org.wpilib.command2.sysid.SysIdRoutine;
-import frc.DELib26.motors.PIDControllerContainer;
-import frc.DELib26.subsystems.swerve.MapleSimSwerveDrivetrain;
 
 /**
  * Central configuration for a swerve drivetrain.
@@ -367,7 +366,7 @@ public abstract class SwerveConfig {
 		double halfWheelbaseMeters = WHEELBASE_LENGTH.in(Units.Meters) / 2.0;
 		double halfTrackWidthMeters = WHEEL_TRACK_WIDTH.in(Units.Meters) / 2.0;
 
-		return MapleSimSwerveDrivetrain.regulateModuleConstantsForSimulation(new SwerveModuleConstants[] {
+		return new SwerveModuleConstants[] {
 				getDefaultSwerveModuleConstants()
 						.withDriveMotorId(FRONT_LEFT_DRIVE_MOTOR_ID)
 						.withSteerMotorId(FRONT_LEFT_STEER_MOTOR_ID)
@@ -399,7 +398,7 @@ public abstract class SwerveConfig {
 						.withEncoderOffset(BACK_RIGHT_STEER_OFFSET)
 						.withLocationX(-halfWheelbaseMeters)
 						.withLocationY(-halfTrackWidthMeters)
-		});
+		};
 	}
 	//#endregion
 

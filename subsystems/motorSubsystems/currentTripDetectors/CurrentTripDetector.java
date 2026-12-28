@@ -1,10 +1,10 @@
 package frc.DELib26.subsystems.motorSubsystems.currentTripDetectors;
 
+import frc.DELib26.booleanUtil.StableBoolean;
 import org.wpilib.math.filter.LinearFilter;
+import org.wpilib.system.Timer;
 import org.wpilib.units.Units;
 import org.wpilib.units.measure.Current;
-import org.wpilib.system.Timer;
-import frc.DELib26.booleanUtil.StableBoolean;
 
 /**
  * Abstract current-trip detector with shared lifecycle:

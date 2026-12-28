@@ -1,8 +1,8 @@
 package frc.DELib26.util;
 
+import org.littletonrobotics.junction.LoggedRobot;
 import org.wpilib.units.Units;
 import org.wpilib.units.measure.Current;
-import org.littletonrobotics.junction.LoggedRobot;
 
 /**
  * A utility class that contains project-wide constants.

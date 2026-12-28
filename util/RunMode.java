@@ -1,7 +1,7 @@
 package frc.DELib26.util;
 
-import org.wpilib.framework.RobotBase;
 import org.littletonrobotics.junction.Logger;
+import org.wpilib.framework.RobotBase;
 
 public enum RunMode {
 	/**

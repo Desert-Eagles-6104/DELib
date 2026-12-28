@@ -1,12 +1,11 @@
 package frc.DELib26.subsystems.vision.IOs;
 
-import org.wpilib.math.geometry.Pose3d;
-import org.wpilib.driverstation.DriverStation;
 import frc.DELib26.subsystems.vision.visionUtil.MegatagPoseEstimate;
 import frc.DELib26.subsystems.vision.visionUtil.VisionSubsystemConfiguration;
 import frc.DELib26.util.vision.CameraConfiguration;
 import frc.DELib26.util.vision.LimelightHelpers;
 import frc.DELib26.util.vision.LimelightHelpers.PoseEstimate;
+import org.wpilib.math.geometry.Pose3d;
 
 import java.util.Arrays;
 import java.util.function.Supplier;

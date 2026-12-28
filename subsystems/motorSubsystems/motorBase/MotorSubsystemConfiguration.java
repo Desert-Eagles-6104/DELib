@@ -1,9 +1,9 @@
 package frc.DELib26.subsystems.motorSubsystems.motorBase;
 
-import org.wpilib.math.system.DCMotor;
 import frc.DELib26.motors.MasterMotorConstants;
 import frc.DELib26.motors.MotorConstants;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.mechanismSim.MechanismSimConfig;
+import org.wpilib.math.system.DCMotor;
 
 import java.util.Optional;
 

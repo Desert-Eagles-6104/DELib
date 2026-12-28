@@ -1,7 +1,7 @@
 package frc.DELib26.subsystems.swerve.swerveCommands.tuning;
 
-import org.wpilib.command2.InstantCommand;
 import frc.DELib26.subsystems.swerve.SwerveSubsystem;
+import org.wpilib.command2.InstantCommand;
 
 import java.util.function.DoubleSupplier;
 

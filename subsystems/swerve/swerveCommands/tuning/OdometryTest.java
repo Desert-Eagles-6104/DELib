@@ -1,9 +1,9 @@
 package frc.DELib26.subsystems.swerve.swerveCommands.tuning;
 
-import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.command2.Command;
 import frc.DELib26.subsystems.swerve.SwerveSubsystem;
 import frc.DELib26.util.RobotState;
+import org.wpilib.command2.Command;
+import org.wpilib.math.geometry.Pose2d;
 
 public class OdometryTest extends Command {
 	private final SwerveSubsystem swerve;

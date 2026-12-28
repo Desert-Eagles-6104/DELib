@@ -2,9 +2,6 @@ package frc.DELib26.subsystems.motorSubsystems.motorBase;
 
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-import org.wpilib.units.measure.Current;
-import org.wpilib.units.measure.Voltage;
-import org.wpilib.command2.SubsystemBase;
 import frc.DELib26.motors.MotorIO;
 import frc.DELib26.motors.MotorIOInputsAutoLogged;
 import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;
@@ -12,6 +9,9 @@ import frc.DELib26.subsystems.motorSubsystems.motorBase.TalonFXIOFactory.MotorIO
 import frc.DELib26.subsystems.motorSubsystems.motorBase.mechanismSim.MechanismSim;
 import frc.DELib26.util.Loggable;
 import org.littletonrobotics.junction.Logger;
+import org.wpilib.command2.SubsystemBase;
+import org.wpilib.units.measure.Current;
+import org.wpilib.units.measure.Voltage;
 
 import java.util.Arrays;
 import java.util.Optional;

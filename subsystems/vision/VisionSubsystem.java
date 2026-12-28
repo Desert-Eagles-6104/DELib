@@ -1,7 +1,5 @@
 package frc.DELib26.subsystems.vision;
 
-import org.wpilib.math.geometry.Pose3d;
-import org.wpilib.driverstation.DriverStation;
 import frc.DELib26.subsystems.vision.IOs.CameraIO;
 import frc.DELib26.subsystems.vision.IOs.CameraIO.CameraIOInputs;
 import frc.DELib26.subsystems.vision.IOs.CameraIOHardwareLimelight;
@@ -20,6 +18,7 @@ import frc.DELib26.util.RunMode;
 import frc.DELib26.util.SubsystemDataProcessor;
 import frc.DELib26.util.VirtualSubsystem;
 import org.littletonrobotics.junction.Logger;
+import org.wpilib.math.geometry.Pose3d;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -117,6 +116,7 @@ public abstract class VisionSubsystem extends VirtualSubsystem implements Loggab
 		this.visionEstimator.processCameraEstimates(this.getCameraInputsSnapshot());
 	}
 
+	@Override
 	public void logTelemetry() {
 		int numEstimates = this.visionEstimator.getLatestProcessedCameraEstimates()
 				.stream().filter(Optional::isPresent).toList().size();
@@ -133,6 +133,7 @@ public abstract class VisionSubsystem extends VirtualSubsystem implements Loggab
 		}
 	}
 
+	@Override
 	public void logExtendedTelemetry() {
 		this.logTelemetry();
 		CameraIOInputs[] camsSnapshot = this.getCameraInputsSnapshot();

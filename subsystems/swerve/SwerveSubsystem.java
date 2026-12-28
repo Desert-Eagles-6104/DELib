@@ -6,14 +6,6 @@ import com.ctre.phoenix6.swerve.SwerveModule;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 import com.ctre.phoenix6.swerve.utility.PhoenixPIDController;
 import com.pathplanner.lib.util.DriveFeedforwards;
-import org.wpilib.math.util.MathUtil;
-import org.wpilib.math.controller.PIDController;
-import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.math.geometry.Translation2d;
-import org.wpilib.math.kinematics.ChassisVelocities;
-import org.wpilib.driverstation.DriverStation;
-import org.wpilib.command2.SubsystemBase;
 import frc.DELib26.controller.GenericController;
 import frc.DELib26.subsystems.swerve.swerveIO.ModuleIOInputsAutoLogged;
 import frc.DELib26.subsystems.swerve.swerveIO.Pigeon2IOInputsAutoLogged;
@@ -30,6 +22,13 @@ import frc.DELib26.util.FieldUtil;
 import frc.DELib26.util.Loggable;
 import frc.DELib26.util.RobotState;
 import org.littletonrobotics.junction.Logger;
+import org.wpilib.command2.SubsystemBase;
+import org.wpilib.math.controller.PIDController;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.math.util.MathUtil;
 
 import java.util.Arrays;
 import java.util.function.Consumer;
@@ -133,6 +132,7 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 		}
 	}
 
+	@Override
 	public final void logTelemetry() {
 		Logger.processInputs(KEY + "", this.swerveInputs);
 
@@ -141,6 +141,7 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 		Logger.recordOutput(KEY + "/Command", commandName);
 	}
 
+	@Override
 	public final void logExtendedTelemetry() {
 		this.logTelemetry();
 		Logger.processInputs(KEY + "/Module Data/Front Left", this.frontLeftInputs);
@@ -336,7 +337,7 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 		).toRobotRelative(robotAngle);
 		Logger.recordOutput(KEY + "/TeleopDrive/Comanded speeds", robotRel);
 		return robotRel.toFieldRelative(
-    		robotAngle.plus(skewCompensationFactor));
+			robotAngle.plus(skewCompensationFactor));
 	}
 
 	private double calculateMagnitude(double input) {

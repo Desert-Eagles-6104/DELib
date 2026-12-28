@@ -3,18 +3,18 @@ package frc.DELib26.subsystems.swerve.swerveIO;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.swerve.SwerveDrivetrain;
 import com.ctre.phoenix6.swerve.SwerveRequest;
-import org.wpilib.math.linalg.Matrix;
-import org.wpilib.math.linalg.VecBuilder;
+import frc.DELib26.subsystems.vision.visionUtil.VisionFieldPoseEstimate;
+import org.littletonrobotics.junction.AutoLog;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.math.kinematics.SwerveModulePosition;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
+import org.wpilib.math.linalg.Matrix;
+import org.wpilib.math.linalg.VecBuilder;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
-import frc.DELib26.subsystems.vision.visionUtil.VisionFieldPoseEstimate;
-import org.littletonrobotics.junction.AutoLog;
 
 import java.util.function.Consumer;
 
