@@ -1,7 +1,6 @@
 package frc.DELib26.motors;
 
 import com.ctre.phoenix6.swerve.utility.PhoenixPIDController;
-import com.pathplanner.lib.config.PIDConstants;
 import org.wpilib.math.controller.PIDController;
 
 /**
@@ -39,9 +38,5 @@ public class PIDControllerContainer {
 
 	public PhoenixPIDController toPhoenixPIDController() {
 		return new PhoenixPIDController(this.kP, this.kI, this.kD);
-	}
-
-	public PIDConstants toPIDConstants() {
-		return new PIDConstants(this.kP, this.kI, this.kD);
 	}
 }

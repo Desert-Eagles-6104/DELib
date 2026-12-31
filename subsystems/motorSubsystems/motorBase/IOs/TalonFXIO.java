@@ -118,7 +118,7 @@ public class TalonFXIO implements MotorIO {
 
 	@Override
 	public void disableMotors() {
-		this.motor.disable();
+		this.motor.stopMotor();
 	}
 
 	@Override

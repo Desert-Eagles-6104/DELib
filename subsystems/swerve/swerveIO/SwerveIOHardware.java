@@ -3,6 +3,7 @@ package frc.DELib26.subsystems.swerve.swerveIO;
 import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.Utils;
 import com.ctre.phoenix6.hardware.CANcoder;
+import com.ctre.phoenix6.hardware.Pigeon2;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.swerve.SwerveDrivetrain;
 import com.ctre.phoenix6.swerve.SwerveRequest;
@@ -22,7 +23,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
-public class SwerveIOHardware extends SwerveDrivetrain<TalonFX, TalonFX, CANcoder> implements SwerveIO {
+public class SwerveIOHardware extends SwerveDrivetrain<TalonFX, TalonFX, CANcoder, Pigeon2> implements SwerveIO {
 
 	private HashMap<String, BaseStatusSignal> frontLeftSignals = new HashMap<>();
 	private HashMap<String, BaseStatusSignal> frontRightSignals = new HashMap<>();
@@ -38,6 +39,7 @@ public class SwerveIOHardware extends SwerveDrivetrain<TalonFX, TalonFX, CANcode
 			TalonFX::new,
 			TalonFX::new,
 			CANcoder::new,
+			Pigeon2::new,
 			constants.SWERVE_DRIVETRAIN_CONSTANTS,
 			50.0,
 			constants.SWERVE_MODULE_CONSTANTS
@@ -66,16 +68,16 @@ public class SwerveIOHardware extends SwerveDrivetrain<TalonFX, TalonFX, CANcode
 			BaseStatusSignal.setUpdateFrequencyForAll(10, moduleMap.values().toArray(new BaseStatusSignal[] {}));
 		}
 
-		this.pigeon2Signals.put("accelerationX", super.getPigeon2().getAccelerationX());
-		this.pigeon2Signals.put("accelerationY", super.getPigeon2().getAccelerationY());
+		this.pigeon2Signals.put("accelerationX", super.getPigeon().getAccelerationX());
+		this.pigeon2Signals.put("accelerationY", super.getPigeon().getAccelerationY());
 
-		this.pigeon2Signals.put("rollDegs", super.getPigeon2().getRoll());
-		this.pigeon2Signals.put("pitchDegs", super.getPigeon2().getPitch());
-		this.pigeon2Signals.put("yawDegs", super.getPigeon2().getYaw());
+		this.pigeon2Signals.put("rollDegs", super.getPigeon().getRoll());
+		this.pigeon2Signals.put("pitchDegs", super.getPigeon().getPitch());
+		this.pigeon2Signals.put("yawDegs", super.getPigeon().getYaw());
 
-		this.pigeon2Signals.put("angularPitchVelocityDPS", super.getPigeon2().getAngularVelocityYWorld());
-		this.pigeon2Signals.put("angularRollVelocityDPS", super.getPigeon2().getAngularVelocityXWorld());
-		this.pigeon2Signals.put("angularYawVelocityDPS", super.getPigeon2().getAngularVelocityZWorld());
+		this.pigeon2Signals.put("angularPitchVelocityDPS", super.getPigeon().getAngularVelocityYWorld());
+		this.pigeon2Signals.put("angularRollVelocityDPS", super.getPigeon().getAngularVelocityXWorld());
+		this.pigeon2Signals.put("angularYawVelocityDPS", super.getPigeon().getAngularVelocityZWorld());
 		BaseStatusSignal.setUpdateFrequencyForAll(
 			50,
 			this.pigeon2Signals.values().toArray(new BaseStatusSignal[] {})

@@ -68,7 +68,7 @@ public class DCMotorMechanismSim extends MechanismSim<N2, N1, N2> {
 			SimTalonFXIO[] followerIOs) {
 		super(
 				new DCMotorSim(
-						Models.singleJointedArmFromPhysicalConstants(
+						Models.angularPositionFromPhysicalConstants(
 							subsystemConfig.getCombinedMotor(),
 							mechanismSimConfig.momentOfInertia,
 							subsystemConfig.master.getTalonFXConfig().Feedback.SensorToMechanismRatio

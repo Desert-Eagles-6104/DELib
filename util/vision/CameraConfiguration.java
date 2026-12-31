@@ -6,7 +6,6 @@ import org.wpilib.math.geometry.Transform2d;
 import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.geometry.Translation3d;
-import org.wpilib.math.util.Units;
 
 public class CameraConfiguration {
 	public String limelightTableName;
@@ -63,9 +62,9 @@ public class CameraConfiguration {
 						this.side,
 						this.up),
 				new Rotation3d(
-						Units.degreesToRadians(this.roll),
-						-Units.degreesToRadians(this.pitch),
-						Units.degreesToRadians(this.yaw)));
+						Math.toRadians(this.roll),
+						-Math.toRadians(this.pitch),
+						Math.toRadians(this.yaw)));
 	}
 
 	public Transform2d getRobotToCamera2d() {

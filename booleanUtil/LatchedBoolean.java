@@ -28,7 +28,8 @@ public class LatchedBoolean implements BooleanSupplier {
 		}
 
 		if (this.trueCount > this.requiredTrueCount) {
-			return this.isLatched = true;
+			this.isLatched = true;
+			return true;
 		} else {
 			return false;
 		}

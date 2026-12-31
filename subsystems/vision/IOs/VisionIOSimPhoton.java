@@ -36,7 +36,7 @@ public class VisionIOSimPhoton extends VisionIOHardwareLimelight {
 		this.robotPoseSupplier = robotPoseSupplier;
 
 		this.visionSim = new VisionSystemSim("main");
-		this.visionSim.addAprilTags(visionConfig.Field);
+		this.visionSim.addAprilTags(visionConfig.fieldLayout);
 
 		this.cameras = new PhotonCamera[cameraIOs.length];
 		this.cameraSims = new PhotonCameraSim[cameraIOs.length];
@@ -157,7 +157,7 @@ public class VisionIOSimPhoton extends VisionIOHardwareLimelight {
 				pose_data = getBotpose(best, multiTagResult.fiducialIDsUsed.size(), result, cameraSim);
 			} else if (result.hasTargets()) {
 				var bestTarget = result.getBestTarget();
-				Transform3d best = this.visionConfig.Field
+				Transform3d best = this.visionConfig.fieldLayout
 									.getTagPose(bestTarget.getFiducialId())
 									.get()
 									.minus(Pose3d.ZERO)

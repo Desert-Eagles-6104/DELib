@@ -28,7 +28,7 @@ public class VisionSubsystemConfiguration {
 	 * are used
 	 */
 	public Optional<Field> filteredAprilTagDataForGyro;
-	public Field Field;
+	public Field fieldLayout;
 
 	/**
 	 * Throttle value used while the robot is ENABLED.

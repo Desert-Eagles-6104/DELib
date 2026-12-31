@@ -295,7 +295,7 @@ public abstract class SwerveConfig {
 			SWERVE_MODULE_CONSTANTS;
 
 	/** Drivetrain-level CTRE swerve constants (Pigeon, CAN bus, etc.). */
-	public SwerveDrivetrainConstants SWERVE_DRIVETRAIN_CONSTANTS;
+	public SwerveDrivetrainConstants<?> SWERVE_DRIVETRAIN_CONSTANTS;
 
 	/**
 	 * Constructs a base set of {@link SwerveModuleConstants} using:
@@ -316,8 +316,8 @@ public abstract class SwerveConfig {
 		return new SwerveModuleConstants<TalonFXConfiguration, TalonFXConfiguration, CANcoderConfiguration>()
 				.withDriveMotorInitialConfigs(getDefaultDriveTalonFXConfig())
 				.withSteerMotorInitialConfigs(getDefaultSteerTalonFXConfig())
-				.withDriveMotorType(SwerveModuleConstants.DriveMotorArrangement.TalonFX_Integrated)
-				.withSteerMotorType(SwerveModuleConstants.SteerMotorArrangement.TalonFX_Integrated)
+				.withDriveMotorType(SwerveModuleConstants.DriveMotorArrangement.TalonFX_Integrated_KrakenX60)
+				.withSteerMotorType(SwerveModuleConstants.SteerMotorArrangement.TalonFX_Integrated_KrakenX60)
 				.withDriveMotorClosedLoopOutput(SwerveModuleConstants.ClosedLoopOutputType.Voltage)
 				.withSteerMotorClosedLoopOutput(SwerveModuleConstants.ClosedLoopOutputType.Voltage)
 				.withDriveMotorGains(DRIVE_SLOT0_CONFIGS)

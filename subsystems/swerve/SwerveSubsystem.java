@@ -5,7 +5,6 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.swerve.SwerveModule;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 import com.ctre.phoenix6.swerve.utility.PhoenixPIDController;
-import com.pathplanner.lib.util.DriveFeedforwards;
 import frc.DELib26.subsystems.swerve.swerveIO.ModuleIOInputsAutoLogged;
 import frc.DELib26.subsystems.swerve.swerveIO.Pigeon2IOInputsAutoLogged;
 import frc.DELib26.subsystems.swerve.swerveIO.SwerveIO;
@@ -366,15 +365,19 @@ public class SwerveSubsystem extends SubsystemBase implements Loggable{
 	}
 
 	// PATH_PLANNER_AUTO
-	public void pathPlannerDriveAuto(ChassisVelocities speeds, DriveFeedforwards ff) {
+	public void pathPlannerDriveAuto(
+			ChassisVelocities speeds,
+			double[] forcesXNewtons,
+			double[] forcesYNewtons
+	) {
 		Logger.recordOutput("PathPlanner/DriveAutoSpeeds", speeds);
 
 		this.setSwerveState(new SwerveRequest.ApplyRobotVelocity()
 				.withDriveRequestType(SwerveModule.DriveRequestType.Velocity)
 				.withDesaturateWheelVelocities(true)
 				.withVelocity(speeds)
-				.withWheelForceFeedforwardsX(ff.robotRelativeForcesXNewtons())
-				.withWheelForceFeedforwardsY(ff.robotRelativeForcesYNewtons())
+				.withWheelForceFeedforwardsX(forcesXNewtons)
+				.withWheelForceFeedforwardsY(forcesYNewtons)
 		);
 	}
 

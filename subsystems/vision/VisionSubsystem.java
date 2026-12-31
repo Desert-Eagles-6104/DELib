@@ -156,7 +156,7 @@ public abstract class VisionSubsystem extends VirtualSubsystem implements Loggab
 						int id = mt1Estimate.fiducialIds[j];
 						if (!ids.contains(id)) {
 							ids.add(id);
-							this.config.Field.getTagPose(id).ifPresent(pose -> {
+							this.config.fieldLayout.getTagPose(id).ifPresent(pose -> {
 								targets.add(pose);
 							});
 						}
@@ -169,7 +169,7 @@ public abstract class VisionSubsystem extends VirtualSubsystem implements Loggab
 						int id = mt2Estimate.fiducialIds[j];
 						if (!ids.contains(id)) {
 							ids.add(id);
-							this.config.Field.getTagPose(id).ifPresent(pose -> {
+							this.config.fieldLayout.getTagPose(id).ifPresent(pose -> {
 								targets.add(pose);
 							});
 						}

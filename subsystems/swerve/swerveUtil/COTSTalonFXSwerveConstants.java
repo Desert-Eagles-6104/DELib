@@ -6,7 +6,6 @@ import org.wpilib.math.system.DCMotor;
 import org.wpilib.units.Units;
 import org.wpilib.units.measure.Distance;
 
-import static org.wpilib.math.util.Units.radiansPerSecondToRotationsPerMinute;
 
 /* Contains values and required settings for common COTS swerve modules.
  * originally by FRC team 364 https://github.com/dirtbikerxz/BaseTalonFXSwerve/blob/main/src/main/java/frc/lib/util/COTSTalonFXSwerveConstants.java
@@ -71,9 +70,12 @@ public class COTSTalonFXSwerveConstants {
 	 * @return Theoretical maximum linear speed in meters per second.
 	 */
 	public double getTheoreticalMaxLinearSpeedMps() {
-		return (radiansPerSecondToRotationsPerMinute(this.driveMotor.freeSpeed) / this.driveGearRatio)
-				* (1 / 60.0)
-				* this.wheelCircumference;
+		return (
+			Units.RotationsPerSecond.convertFrom(
+				this.driveMotor.freeSpeed,
+				Units.RadiansPerSecond
+			) / this.driveGearRatio)
+			* this.wheelCircumference;
 	}
 
 	public COTSTalonFXSwerveConstants(

@@ -216,7 +216,7 @@ public class SwerveSysID extends SequentialCommandGroup {
 			case SWERVE_TRANSLATION -> output -> {
 				lastSysIdVolts = output;
 				swerveSubsystem.setSwerveState(
-						new SwerveRequest.SysIdSwerveTranslation().withVolts(output));
+						new SwerveRequest.SysIdSwerveTranslation().withVoltage(output));
 			};
 			case SWERVE_ROTATION -> output -> {
 				lastSysIdVolts = output;
@@ -226,7 +226,7 @@ public class SwerveSysID extends SequentialCommandGroup {
 			case SWERVE_STEER -> output -> {
 				lastSysIdVolts = output;
 				swerveSubsystem.setSwerveState(
-						new SwerveRequest.SysIdSwerveSteerGains().withVolts(output));
+						new SwerveRequest.SysIdSwerveSteerGains().withVoltage(output));
 			};
 		};
 	}
