@@ -93,6 +93,11 @@ public class MotorSubsystemTalon extends SubsystemBase implements Loggable {
 	}
 
 	@Override
+	public void simulationPeriodic() {
+		this.mechanismSim.ifPresent(MechanismSim::step);
+	}
+
+	@Override
 	public void periodic() {
 		this.masterIO.updateInputs(this.masterInputs);
 		for (int i = 0; i < this.followerIOs.length; i++) {

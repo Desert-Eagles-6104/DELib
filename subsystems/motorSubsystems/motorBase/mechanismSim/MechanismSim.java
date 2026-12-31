@@ -1,11 +1,14 @@
 package frc.DELib26.subsystems.motorSubsystems.motorBase.mechanismSim;
 
 import frc.DELib26.subsystems.motorSubsystems.motorBase.IOs.SimTalonFXIO;
-import frc.DELib26.util.TimestampDeltaCalculator;
 import org.littletonrobotics.junction.Logger;
+import org.wpilib.framework.TimedRobot;
 import org.wpilib.math.util.Num;
+import org.wpilib.simulation.BatterySim;
 import org.wpilib.simulation.LinearSystemSim;
-import org.wpilib.system.Notifier;
+import org.wpilib.simulation.SystemcoreSim;
+import org.wpilib.system.RobotController;
+import org.wpilib.units.Units;
 import org.wpilib.units.measure.Current;
 
 import java.util.Optional;
@@ -59,11 +62,9 @@ import java.util.concurrent.atomic.AtomicReference;
  * </ul>
  *
  * <h2>Timing model</h2>
- * A {@link Notifier} ticks this sim at a fixed period (default 5 ms = 200 Hz).
- * Faster rates are more stable
- * and realistic for closed-loop control, but use more CPU. You can tweak the
- * period via the call to
- * {@code startPeriodic(...)} in the constructor.
+ * The owning subsystem advances the simulation through
+ * {@code simulationPeriodic()} using WPILib's default robot loop
+ * period of 20 ms (50 Hz).
  *
  * <h2>Followers</h2>
  * Any follower Talons supplied in {@code followerIOs} will receive the same
@@ -82,12 +83,14 @@ import java.util.concurrent.atomic.AtomicReference;
  * </ul>
  *
  * <h2>Threading</h2>
- * The {@link SimulatedArena} runs on its own real-time thread. Do not block in
- * {@link #simulationSubTick(int subTick)}.
- * Keep state shared between threads either atomic or confined; this class uses
- * {@link AtomicReference}
- * for the last-computed values. If you log or access additional shared state,
- * use appropriate concurrency hygiene.
+ * Simulation updates run on the robot loop thread.
+ * Manual rotor overrides are stored in {@link AtomicReference}
+ * instances and consumed during the next simulation step.
+ *
+ * <h2>Battery simulation</h2>
+ * Each mechanism contributes its total supply current during {@link #step()}.
+ * The shared battery voltage is updated by {@link #finishBatteryCycle()}
+ * after all mechanisms have completed their simulation step.
  *
  * <h2>Key Phoenix 6 interactions</h2>
  * <ul>
@@ -144,35 +147,26 @@ public abstract class MechanismSim<S extends Num, I extends Num, O extends Num> 
 	 */
 	protected String key = "Subsystems/MechanismSim";
 
-	protected final TimestampDeltaCalculator timestampDeltaCalculator;
+	private static double totalSupplyAmps;
 
 	/**
 	 * Constructs a new mechanism simulator.
 	 *
-	 * @param sim         The state-space plant representing the mechanism dynamics.
-	 * @param masterIO    The master TalonFX I/O (provides sim state accessors).
-	 * @param followerIOs Zero or more follower TalonFX I/Os that mirror the
-	 *                    master’s rotor state.
-	 *
-	 *                    <p>
-	 *                    <b>Timing:</b> Starts a {@link Notifier} at a set period.
-	 *                    Lower periods increase CPU but
-	 *                    improve closed-loop fidelity. You may edit the period in
-	 *                    the constructor as needed.
+	 * @param sim The state-space plant representing the mechanism dynamics.
+	 * @param config The mechanism simulation configuration.
+	 * @param masterIO The master TalonFX simulation I/O.
+	 * @param followerIOs The follower TalonFX I/Os that mirror the master's rotor state.
 	 */
 	public MechanismSim(
 			LinearSystemSim<S, I, O> sim,
 			MechanismSimConfig config,
 			SimTalonFXIO masterIO,
-			SimTalonFXIO[] followerIOs) {
+			SimTalonFXIO[] followerIOs
+	) {
 		this.sim = sim;
 		this.masterIO = masterIO;
 		this.followerIOs = followerIOs;
 		this.frictionVoltage = config.frictionVoltage;
-		this.timestampDeltaCalculator = new TimestampDeltaCalculator();
-		throw new UnsupportedOperationException(
-				"Mechanism simulation requires a compatible MapleSim version."
-		);
 	}
 
 	/**
@@ -200,7 +194,8 @@ public abstract class MechanismSim<S extends Num, I extends Num, O extends Num> 
 	}
 
 	/**
-	 * Core simulation loop. Called periodically by the {@link SimulatedArena}.
+	 * Advances the mechanism simulation by one robot loop period.
+	* Called by the owning subsystem's {@code simulationPeriodic()} method.
 	 *
 	 * <ol>
 	 * <li>Push current battery voltage to Talon sim via {@code setSupplyVoltage} so
@@ -211,15 +206,16 @@ public abstract class MechanismSim<S extends Num, I extends Num, O extends Num> 
 	 * <li>Compute rotor position/velocity and write them to the Talon sim's
 	 * sensor.</li>
 	 * <li>Mirror rotor signals to all follower Talons.</li>
+	 * <li>Accumulate supply current for the shared battery simulation.</li>
 	 * </ol>
 	 *
 	 * <p>
 	 * <b>Threading:</b> Avoid heavy work here; keep it deterministic and fast.
 	 */
-	public void simulationSubTick(int subTick) {
+	public final void step() {
 		var simState = this.masterIO.getSimState();
 
-		double busVolts = requireSimulationBatteryVoltage();
+		double busVolts = RobotController.getBatteryVoltage();
 		simState.setSupplyVoltage(busVolts);
 
 		double simVoltage = this.addFriction(simState.getMotorVoltage(), this.frictionVoltage);
@@ -227,7 +223,7 @@ public abstract class MechanismSim<S extends Num, I extends Num, O extends Num> 
 		this.sim.setInput(simVoltage);
 		Logger.recordOutput(this.key + "/SimulatorVoltage", simVoltage);
 
-		double dt = this.timestampDeltaCalculator.update();
+		double dt = TimedRobot.DEFAULT_PERIOD;
 		sim.update(dt);
 
 		// If a manual rotor position override is present, apply it to the simulated
@@ -260,20 +256,30 @@ public abstract class MechanismSim<S extends Num, I extends Num, O extends Num> 
 			st.setRotorVelocity(rotorVel);
 			st.setRotorAcceleration(rotorAcceleration);
 		}
+
+		totalSupplyAmps += getTotalCurrentDraw().in(Units.Amps);
 	}
 
-	private static double requireSimulationBatteryVoltage() {
-		throw new UnsupportedOperationException(
-				"MapleSim battery simulation is temporarily unavailable."
+	/**
+	 * Updates the shared simulated battery voltage after all
+	 * mechanisms have completed their simulation step.
+	 */
+	public static void finishBatteryCycle() {
+		double volts = BatterySim.calculateDefaultBatteryLoadedVoltage(
+			totalSupplyAmps
 		);
+
+		totalSupplyAmps = 0.0;
+
+		SystemcoreSim.setVInVoltage(volts);
 	}
 
-	// TODO: Reconnect to MapleSim battery simulation when supported.
-	@SuppressWarnings({"unused", "UnusedMethod"})
 	private Current getTotalCurrentDraw() {
 		Current totalCurrent = masterIO.getSimState().getSupplyCurrentMeasure();
 		for (SimTalonFXIO followerIO : followerIOs) {
-			totalCurrent = totalCurrent.plus(followerIO.getSimState().getSupplyCurrentMeasure());
+			totalCurrent = totalCurrent.plus(
+				followerIO.getSimState().getSupplyCurrentMeasure()
+			);
 		}
 		return totalCurrent;
 	}
